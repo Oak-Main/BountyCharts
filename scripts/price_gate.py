@@ -4,7 +4,7 @@ Report-only sanity gate for the prices this repository holds.
 
 Run:
     python3 scripts/price_gate.py                 # current data/sets snapshot
-    python3 scripts/price_gate.py --history       # every snapshot in git history
+    python3 scripts/price_gate.py --history       # working + committed snapshots
     python3 scripts/price_gate.py --now 2026-11-28T12:00:00Z
 
 The gate reads prices; it never writes one. Its only outputs are
@@ -259,15 +259,11 @@ def _row_meta(slug: str, kind: str, row: dict) -> dict:
     }
 
 
-def series_from_data_file(path: pathlib.Path, config: dict) -> list[dict]:
-    """One snapshot becomes a one-point series per priced row and field."""
-    path = path.resolve()
-    data = json.loads(path.read_text(encoding="utf-8"))
-    slug = data.get("slug") or path.stem
+def _iter_series_points(data: dict, config: dict, slug: str):
+    """Yield (series_id, meta, field, point) for every priced row."""
     at = data.get("prices_as_of_utc") or data.get("retrieved_at_utc")
     if not at:
-        return []
-    series = []
+        return
     for kind, key in (("card", "cards"), ("sealed", "sealed")):
         for row in data.get(key) or []:
             meta = _row_meta(slug, kind, row)
@@ -275,18 +271,31 @@ def series_from_data_file(path: pathlib.Path, config: dict) -> list[dict]:
                 price = row.get(field)
                 if not is_price(price):
                     continue
-                series.append({
-                    "id": _series_id(slug, kind, meta["product_id"], field),
-                    **meta,
-                    "field": field,
-                    "points": [{
+                yield (
+                    _series_id(slug, kind, meta["product_id"], field),
+                    meta,
+                    field,
+                    {
                         "at": at,
                         "price": price,
                         "currency": config["currency"],
                         "unit": config["unit"],
-                    }],
-                })
-    return series
+                    },
+                )
+
+
+def series_from_data_file(path: pathlib.Path, config: dict) -> list[dict]:
+    """One snapshot becomes a one-point series per priced row and field."""
+    path = path.resolve()
+    data = json.loads(path.read_text(encoding="utf-8"))
+    slug = data.get("slug") or path.stem
+    series: dict[str, dict] = {}
+    for sid, meta, field, point in _iter_series_points(data, config, slug):
+        entry = series.setdefault(sid, {
+            "id": sid, **meta, "field": field, "points": [],
+        })
+        entry["points"].append(point)
+    return list(series.values())
 
 
 def _git(*args: str) -> str:
@@ -298,49 +307,46 @@ def _git(*args: str) -> str:
     return completed.stdout
 
 
-def series_from_git_history(path: pathlib.Path, config: dict) -> tuple[list[dict], int]:
-    """Every committed snapshot of a data file becomes points in one series.
+def series_from_git_history(path: pathlib.Path, config: dict,
+                            include_working: bool = True) -> tuple[list[dict], int]:
+    """The working snapshot plus every committed snapshot of a data file.
 
-    Identical points (same timestamp, price, currency and unit) are collapsed:
-    a commit that only touched formatting or an unrelated field is the same
+    The nightly job runs this after `fetch_tcgcsv.py`, so the working file is
+    the price just loaded and the commits are what it moved from. Identical
+    points (same timestamp, price, currency and unit) are collapsed: a commit
+    that only touched formatting or an unrelated field is the same
     observation, not a second price on the same day.
     """
     path = path.resolve()
     relative = path.relative_to(ROOT).as_posix()
     shas = _git("log", "--format=%H", "--follow", "--", relative).split()
     series: dict[str, dict] = {}
-    snapshots = 0
+    seen_timestamps: set[str] = set()
+
+    def absorb(data: dict, slug: str) -> None:
+        for sid, meta, field, point in _iter_series_points(data, config, slug):
+            entry = series.setdefault(sid, {
+                "id": sid, **meta, "field": field, "points": [],
+            })
+            if point not in entry["points"]:
+                entry["points"].append(point)
+        at = data.get("prices_as_of_utc") or data.get("retrieved_at_utc")
+        if at:
+            seen_timestamps.add(at)
+
     for sha in shas:
         try:
             raw = _git("show", f"{sha}:{relative}")
             data = json.loads(raw)
         except (RuntimeError, json.JSONDecodeError):
             continue
-        at = data.get("prices_as_of_utc") or data.get("retrieved_at_utc")
-        if not at:
-            continue
-        snapshots += 1
-        slug = data.get("slug") or path.stem
-        for kind, key in (("card", "cards"), ("sealed", "sealed")):
-            for row in data.get(key) or []:
-                meta = _row_meta(slug, kind, row)
-                for field in ("market_cents", "low_cents"):
-                    price = row.get(field)
-                    if not is_price(price):
-                        continue
-                    sid = _series_id(slug, kind, meta["product_id"], field)
-                    entry = series.setdefault(sid, {
-                        "id": sid, **meta, "field": field, "points": [],
-                    })
-                    point = {
-                        "at": at,
-                        "price": price,
-                        "currency": config["currency"],
-                        "unit": config["unit"],
-                    }
-                    if point not in entry["points"]:
-                        entry["points"].append(point)
-    return list(series.values()), snapshots
+        absorb(data, data.get("slug") or path.stem)
+
+    if include_working and path.is_file():
+        data = json.loads(path.read_text(encoding="utf-8"))
+        absorb(data, data.get("slug") or path.stem)
+
+    return list(series.values()), len(seen_timestamps)
 
 
 # ---------------------------------------------------------------------------
@@ -463,8 +469,8 @@ def summary_paragraph(report: dict) -> str:
     flagged = report["series_flagged"]
     newest = report["newest_observation_utc"] or "no observation"
     if report["source"] == "git-history":
-        source = (f"every committed snapshot in git history "
-                  f"({report['snapshots_read']} snapshots)")
+        source = (f"the working snapshot plus every committed snapshot "
+                  f"({report['snapshots_read']} distinct timestamps)")
     else:
         source = (f"the current data/sets snapshot "
                   f"({len(report['data_files'])} file(s))")

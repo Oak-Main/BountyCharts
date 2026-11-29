@@ -64,6 +64,10 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The gate compares the just-fetched working snapshot with prior
+          # committed snapshots. A depth-1 checkout would hide them.
+          fetch-depth: 0
 
       - name: Find the reserved draft
         id: review
@@ -94,7 +98,7 @@ jobs:
       # reports/price-gate/. It never edits data/sets or site/, and with
       # report_only=true in config/price-gate.json it cannot fail the job.
       - name: Price sanity gate (report only)
-        run: python3 scripts/price_gate.py
+        run: python3 scripts/price_gate.py --history
 
       - name: Render the set pages
         run: python3 scripts/build_sets.py

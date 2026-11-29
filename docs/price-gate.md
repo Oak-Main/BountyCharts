@@ -60,9 +60,14 @@ config, and returns a sorted list of flags.
 
 ```bash
 python3 scripts/price_gate.py                  # current data/sets snapshot
-python3 scripts/price_gate.py --history        # every committed snapshot
+python3 scripts/price_gate.py --history        # working + committed snapshots
 python3 scripts/price_gate.py --now 2026-11-28T12:00:00Z
 ```
+
+`--history` reads the working `data/sets/*.json` first — the snapshot the
+fetch step just wrote — then every committed version of it, so the newest
+loaded price is compared with what it moved from. Identical points are
+collapsed.
 
 Outputs, and only outputs:
 
@@ -70,10 +75,10 @@ Outputs, and only outputs:
 - `reports/price-gate/summary.md` — one paragraph.
 
 The report is committed as a sample. The nightly workflow runs the gate after
-the price fetch with the current snapshot; the sample here was produced with
-`--history` so it evaluates every price the repository has ever held
-(323 series across 8 snapshots of Delta Reign). A shallow CI checkout may hold
-only one commit, which is why the workflow uses the default snapshot mode.
+the price fetch with `--history`; it checks out full history for that reason.
+The sample here evaluates 323 series over 6 distinct feed timestamps across
+the 8 commits that touched Delta Reign. A shallow local clone would see fewer
+points, which is why the workflow asks for `fetch-depth: 0`.
 
 ## Tests
 

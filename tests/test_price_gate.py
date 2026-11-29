@@ -304,6 +304,16 @@ class ConfigAndReportTest(unittest.TestCase):
         self.assertEqual(gate.exit_code(blocking), 1)
         self.assertEqual(gate.exit_code(clean), 0)
 
+    def test_history_includes_the_working_snapshot(self):
+        config = gate.load_config(CONFIG)
+        series, snapshots = gate.series_from_git_history(DATA_FILE, config)
+        data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+        working_at = data["prices_as_of_utc"]
+        self.assertGreaterEqual(snapshots, 1)
+        target = next(s for s in series
+                      if s["id"].endswith("/card/726553/market_cents"))
+        self.assertIn(working_at, [p["at"] for p in target["points"]])
+
     def test_report_over_committed_data_writes_only_the_report_directory(self):
         config = gate.load_config(CONFIG)
         before = PAGE.read_bytes()

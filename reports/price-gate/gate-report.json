@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-29T05:39:15Z",
+  "generated_at_utc": "2026-11-29T05:41:33Z",
   "evaluated_at_utc": "2026-11-29T05:45:00Z",
   "source": "git-history",
   "report_only": true,
@@ -12,7 +12,7 @@
   "data_files": [
     "data/sets/delta-reign.json"
   ],
-  "snapshots_read": 8,
+  "snapshots_read": 6,
   "series_evaluated": 323,
   "series_flagged": 323,
   "flag_counts": {
