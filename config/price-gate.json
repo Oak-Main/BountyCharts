@@ -1,0 +1,7 @@
+{
+  "report_only": true,
+  "jump_share": 0.6,
+  "stale_hours": 48,
+  "currency": "USD",
+  "unit": "cents"
+}

@@ -90,6 +90,12 @@ jobs:
           fi
           python3 scripts/fetch_tcgcsv.py "${args[@]}"
 
+      # Report-only: reads the refreshed data files and writes
+      # reports/price-gate/. It never edits data/sets or site/, and with
+      # report_only=true in config/price-gate.json it cannot fail the job.
+      - name: Price sanity gate (report only)
+        run: python3 scripts/price_gate.py
+
       - name: Render the set pages
         run: python3 scripts/build_sets.py
 

@@ -1,0 +1,71 @@
+{
+  "_source": "Values copied from data/sets/delta-reign.json at the eight commits that touched it on main, 80db35f..bfaca31. Each point is the TCGCSV snapshot timestamp (prices_as_of_utc) and the committed price in integer cents.",
+  "_commits": [
+    "80db35f",
+    "27c68b4",
+    "485ac1e",
+    "6f2d74d",
+    "a627e38",
+    "aa39a34",
+    "076fe8a",
+    "bfaca31"
+  ],
+  "series": [
+    {
+      "id": "delta-reign/card/726527/low_cents",
+      "name": "Giratina",
+      "number": "045/103",
+      "field": "low_cents",
+      "points": [
+        {"at": "2026-11-04T17:54:00Z", "price": 136, "currency": "USD", "unit": "cents"},
+        {"at": "2026-11-05T20:05:46Z", "price": 129, "currency": "USD", "unit": "cents"},
+        {"at": "2026-11-06T07:01:25Z", "price": 129, "currency": "USD", "unit": "cents"},
+        {"at": "2026-11-06T20:05:28Z", "price": 13, "currency": "USD", "unit": "cents"},
+        {"at": "2026-11-08T20:05:45Z", "price": 3, "currency": "USD", "unit": "cents"},
+        {"at": "2026-11-14T20:06:13Z", "price": 1, "currency": "USD", "unit": "cents"}
+      ]
+    },
+    {
+      "id": "delta-reign/card/728032/low_cents",
+      "name": "Nidoqueen",
+      "number": "057/103",
+      "field": "low_cents",
+      "points": [
+        {"at": "2026-11-04T17:54:00Z", "price": 35, "currency": "USD", "unit": "cents"},
+        {"at": "2026-11-05T20:05:46Z", "price": 189, "currency": "USD", "unit": "cents"},
+        {"at": "2026-11-06T07:01:25Z", "price": 189, "currency": "USD", "unit": "cents"},
+        {"at": "2026-11-06T20:05:28Z", "price": 10, "currency": "USD", "unit": "cents"},
+        {"at": "2026-11-08T20:05:45Z", "price": 10, "currency": "USD", "unit": "cents"},
+        {"at": "2026-11-14T20:06:13Z", "price": 7, "currency": "USD", "unit": "cents"}
+      ]
+    },
+    {
+      "id": "delta-reign/card/726553/market_cents",
+      "name": "Mega Rayquaza Cap",
+      "number": "100/103",
+      "field": "market_cents",
+      "points": [
+        {"at": "2026-11-04T17:54:00Z", "price": 80, "currency": "USD", "unit": "cents"},
+        {"at": "2026-11-05T20:05:46Z", "price": 71, "currency": "USD", "unit": "cents"},
+        {"at": "2026-11-06T07:01:25Z", "price": 71, "currency": "USD", "unit": "cents"},
+        {"at": "2026-11-06T20:05:28Z", "price": 19, "currency": "USD", "unit": "cents"},
+        {"at": "2026-11-08T20:05:45Z", "price": 8, "currency": "USD", "unit": "cents"},
+        {"at": "2026-11-14T20:06:13Z", "price": 15, "currency": "USD", "unit": "cents"}
+      ]
+    },
+    {
+      "id": "delta-reign/card/726553/low_cents",
+      "name": "Mega Rayquaza Cap",
+      "number": "100/103",
+      "field": "low_cents",
+      "points": [
+        {"at": "2026-11-04T17:54:00Z", "price": 39, "currency": "USD", "unit": "cents"},
+        {"at": "2026-11-05T20:05:46Z", "price": 38, "currency": "USD", "unit": "cents"},
+        {"at": "2026-11-06T07:01:25Z", "price": 38, "currency": "USD", "unit": "cents"},
+        {"at": "2026-11-06T20:05:28Z", "price": 12, "currency": "USD", "unit": "cents"},
+        {"at": "2026-11-08T20:05:45Z", "price": 1, "currency": "USD", "unit": "cents"},
+        {"at": "2026-11-14T20:06:13Z", "price": 1, "currency": "USD", "unit": "cents"}
+      ]
+    }
+  ]
+}
