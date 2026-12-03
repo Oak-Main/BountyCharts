@@ -1,14 +1,14 @@
-import { test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { argosScreenshot } from "@argos-ci/playwright";
 
 // The homepage, then the first entries of site/sitemap.xml.
 const PAGES = [
-  ["home", "/"],
-  ["how-to-price-a-card-collection", "/how-to-price-a-card-collection"],
-  ["riftbound-card-price-guide", "/riftbound-card-price-guide"],
-  ["card-grading-guide", "/card-grading-guide"],
-  ["selling-fees-comparison", "/selling-fees-comparison"],
-  ["what-is-the-metagame", "/what-is-the-metagame"],
+  ["home", "/", "A field guide to card prices."],
+  ["how-to-price-a-card-collection", "/how-to-price-a-card-collection", "How to price a card collection"],
+  ["riftbound-card-price-guide", "/riftbound-card-price-guide", "Riftbound card prices: what actually moves them"],
+  ["card-grading-guide", "/card-grading-guide", "When is card grading worth it?"],
+  ["selling-fees-comparison", "/selling-fees-comparison", "TCG marketplace fees, compared honestly"],
+  ["what-is-the-metagame", "/what-is-the-metagame", "What is the metagame?"],
 ];
 
 const VIEWPORTS = [
@@ -30,14 +30,40 @@ const HIDE_CSS = `
 // A fixed "today", so anything date-dependent renders the same on every run.
 const FIXED_NOW = new Date("2026-12-01T12:00:00-08:00");
 
-for (const [name, path] of PAGES) {
+async function settle() {
+  await document.fonts.ready;
+  await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+}
+
+for (const [name, path, expectedHeading] of PAGES) {
   test(`${name} (${path})`, async ({ page, baseURL }) => {
     await page.clock.setFixedTime(FIXED_NOW);
     // Only the local build is loaded: analytics, ads and other third-party requests are blocked.
     await page.route("**/*", (route) =>
       route.request().url().startsWith(baseURL) ? route.continue() : route.abort(),
     );
-    await page.goto(path, { waitUntil: "networkidle" });
-    await argosScreenshot(page, name, { viewports: VIEWPORTS, argosCSS: HIDE_CSS });
+    const response = await page.goto(path, { waitUntil: "networkidle" });
+    expect(response?.status(), `${path} status`).toBe(200);
+    await expect(page).toHaveURL(new URL(path, baseURL).toString());
+    await argosScreenshot(page, name, {
+      viewports: VIEWPORTS,
+      argosCSS: HIDE_CSS,
+      beforeScreenshot: async () => {
+        await page.evaluate(settle);
+        const heading = page.getByRole("heading", { level: 1 });
+        await expect(heading).toHaveText(expectedHeading);
+        await expect(heading).toBeVisible();
+
+        // This hook runs after Argos sets each viewport, before either capture.
+        const viewport = page.viewportSize();
+        expect(viewport, `${path} viewport`).not.toBeNull();
+        const scrollWidth = await page.evaluate(() =>
+          Math.max(document.documentElement.scrollWidth, document.body?.scrollWidth ?? 0),
+        );
+        expect(scrollWidth, `${path} overflows at ${viewport.width}px`).toBeLessThanOrEqual(
+          viewport.width + 1,
+        );
+      },
+    });
   });
 }

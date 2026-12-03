@@ -1,24 +1,59 @@
-name: Argos visual tests
+name: Argos visual preflight
 
-# Takes screenshots of the built site and uploads them to Argos for visual review.
-# Sign-in to Argos uses GitHub OIDC (id-token: write). There is no ARGOS_TOKEN.
+# Capture-only preflight for the existing setup draft.
+# Argos uploads remain disabled until account usage and project linkage are verified.
+# This workflow requires no Argos credentials and never requests an OIDC token.
 on:
   pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - "site/**"
+      - "data/**"
+      - "templates/**"
+      - "scripts/**"
+      - "legal/**"
+      - "visual-tests/**"
+      - ".github/workflows/**"
   push:
     branches: [main]
+    paths:
+      - "site/**"
+      - "data/**"
+      - "templates/**"
+      - "scripts/**"
+      - "legal/**"
+      - "visual-tests/**"
+      - ".github/workflows/**"
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: "Uploads are disabled during preflight; leave this false"
+        type: boolean
+        required: true
+        default: false
 
 permissions:
   contents: read
-  id-token: write
 
 concurrency:
   group: argos-${{ github.ref }}
-  cancel-in-progress: true
+  # Preserve main baseline runs; superseded PR captures may be cancelled.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   argos:
+    if: >-
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       github.event.pull_request.number == 27) ||
+      (github.event_name == 'workflow_dispatch' && inputs.upload != true)
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      ARGOS_UPLOAD: "false"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -41,6 +76,15 @@ jobs:
           npm ci
           npx playwright install --with-deps chromium
 
-      - name: Run the visual tests and upload to Argos
+      - name: Capture visual tests (upload only when explicitly enabled)
         working-directory: visual-tests
         run: npx playwright test
+
+      - name: Preserve the twelve preflight captures
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: argos-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: visual-tests/test-results/**/argos/**
+          if-no-files-found: ignore
+          retention-days: 7
