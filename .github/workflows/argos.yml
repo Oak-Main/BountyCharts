@@ -1,12 +1,12 @@
-name: Argos visual preflight
+name: Argos visual tests
 
-# Capture-only preflight for the existing setup draft.
-# Argos uploads remain disabled until account usage and project linkage are verified.
-# This workflow requires no Argos credentials and never requests an OIDC token.
+# OIDC uploads are opt-in. Repository variables:
+# ARGOS_PILOT_ENABLED=true and ARGOS_PILOT_PR=27 for the setup draft.
+# Change ARGOS_PILOT_PR to opt in one future same-repository PR at a time.
 on:
   pull_request:
     branches: [main]
-    types: [opened, synchronize, reopened, ready_for_review]
+    types: [opened, synchronize, reopened]
     paths:
       - "site/**"
       - "data/**"
@@ -28,7 +28,7 @@ on:
   workflow_dispatch:
     inputs:
       upload:
-        description: "Uploads are disabled during preflight; leave this false"
+        description: "Upload this twelve-screenshot run to Argos"
         type: boolean
         required: true
         default: false
@@ -43,17 +43,25 @@ concurrency:
 
 jobs:
   argos:
+    # A draft is allowed only when its exact PR number has been opted in.
     if: >-
-      (github.event_name == 'pull_request' &&
-       github.event.pull_request.head.repo.full_name == github.repository &&
-       github.event.pull_request.number == 27) ||
-      (github.event_name == 'workflow_dispatch' && inputs.upload != true)
+      vars.ARGOS_PILOT_ENABLED == 'true' &&
+      (
+        github.event_name == 'push' ||
+        github.event_name == 'workflow_dispatch' ||
+        (
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          vars.ARGOS_PILOT_PR == format('{0}', github.event.pull_request.number)
+        )
+      )
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
       contents: read
+      id-token: write
     env:
-      ARGOS_UPLOAD: "false"
+      ARGOS_UPLOAD: ${{ github.event_name != 'workflow_dispatch' || inputs.upload }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -80,11 +88,11 @@ jobs:
         working-directory: visual-tests
         run: npx playwright test
 
-      - name: Preserve the twelve preflight captures
-        if: ${{ !cancelled() }}
+      - name: Preserve failure diagnostics
+        if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: argos-preflight-${{ github.run_id }}-${{ github.run_attempt }}
-          path: visual-tests/test-results/**/argos/**
+          name: argos-failure-${{ github.run_id }}-${{ github.run_attempt }}
+          path: visual-tests/test-results/
           if-no-files-found: ignore
           retention-days: 7
