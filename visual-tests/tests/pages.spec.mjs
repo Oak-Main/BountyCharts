@@ -45,6 +45,12 @@ for (const [name, path, expectedHeading] of PAGES) {
     const response = await page.goto(path, { waitUntil: "networkidle" });
     expect(response?.status(), `${path} status`).toBe(200);
     await expect(page).toHaveURL(new URL(path, baseURL).toString());
+    // TEMPORARY ARGOS CONTROL: remove before merging; only home captures change.
+    if (name === "home") {
+      await page.addStyleTag({
+        content: "body { outline: 8px solid #ff00ff !important; outline-offset: -8px !important; }",
+      });
+    }
     await argosScreenshot(page, name, {
       viewports: VIEWPORTS,
       argosCSS: HIDE_CSS,
