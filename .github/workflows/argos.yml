@@ -1,0 +1,46 @@
+name: Argos visual tests
+
+# Takes screenshots of the built site and uploads them to Argos for visual review.
+# Sign-in to Argos uses GitHub OIDC (id-token: write). There is no ARGOS_TOKEN.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: argos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  argos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: visual-tests/package-lock.json
+
+      # Same render step as deploy.yml: standard-library Python, committed data
+      # in data/sets, no network. The result is site/, the folder Pages serves.
+      - name: Render the set pages
+        run: python3 scripts/build_sets.py
+
+      - name: Install the visual tests
+        working-directory: visual-tests
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Run the visual tests and upload to Argos
+        working-directory: visual-tests
+        run: npx playwright test
