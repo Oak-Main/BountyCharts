@@ -40,7 +40,7 @@ const walk = (dir, prefix) => {
 walk(root, "");
 
 const lookup = (pathname) => {
-  let clean = pathname;
+  let clean;
   try {
     clean = decodeURIComponent(pathname);
   } catch {
