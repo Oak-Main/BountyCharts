@@ -1,0 +1,13 @@
+{
+  "name": "visual-tests",
+  "private": true,
+  "type": "module",
+  "description": "Argos visual tests. Separate from the site's own package so the site build is untouched.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@argos-ci/playwright": "^8.0.2",
+    "@playwright/test": "^1.65.2"
+  }
+}
