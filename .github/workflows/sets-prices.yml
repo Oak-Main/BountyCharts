@@ -96,6 +96,17 @@ jobs:
       - name: Validate site
         run: python3 scripts/validate_site.py
 
+      # The set pages are re-rendered on every refresh, so the link graph and
+      # the sitemap are checked against the tree that is about to be reviewed.
+      - name: Check internal links
+        run: python3 scripts/check_links.py
+
+      - name: Check sitemap
+        run: python3 scripts/check_sitemap.py
+
+      - name: Check page metadata
+        run: python3 scripts/check_pages.py
+
       - name: Test the gate
         run: python3 -m unittest discover -s tests -v
 
