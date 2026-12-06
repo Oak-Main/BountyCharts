@@ -2,7 +2,7 @@
 
 Three prompts, run in order, each in Codex on `Oak-Main/BountyCharts`. Each lands as its own **draft** pull request; Kevyn reviews and merges. Start C2 only after C1 merges, and C3 only after C2 merges, so each branch starts from main.
 
-**Before C1:** the design kit PR (`osaka/design-kit-2026-12-06`, files under `design/` only) must be merged, so `design/` is on main. Merging it does not deploy: `deploy.yml` runs on pushes to main only for `site/`, `data/`, `templates/`, some `scripts/`, `legal/`, `tests/`, `models/`, `docs/` and two workflow files.
+**Before C1:** the design kit PR (`osaka/design-kit-2026-12-06`, files under `design/` only) must be merged, so `design/` is on main. Merging it changes nothing on the live site: `deploy.yml` skips `design/**`, and Cloudflare Pages' own Git build (which builds every push) publishes only the `site/` folder, so at most it republishes the same site.
 
 **What each build PR's merge does:** C1, C2 and C3 change `site/` and `templates/`, so merging each one runs `deploy.yml` and publishes to bountycharts.com on Cloudflare Pages.
 
@@ -37,8 +37,8 @@ Repository: Oak-Main/BountyCharts. Create branch design/hatchmark-c2-home from m
 Build site/index.html to design/comps/comp-bountycharts.com-home.html, sections HOME-01, HOME-03, HOME-02, HOME-04, AD-01 and HOME-05, in that order on desktop and mobile, using design/TOKENS.json only.
 
 - HOME-01: keep the current H1 ("A field guide to card prices."), dek, both CTAs and the Delta Reign set-card illustration (re-tone it to the tokens only if that is a CSS change; do not redraw it). H1 in Big Shoulders Display 800 caps, 88px desktop, 36px mobile.
-- HOME-03: a sourced excerpt of the Delta Reign table, the top 5 cards by market price, rendered at build time from data/sets/delta-reign.json by the existing build path (no new data fields, no client-side fetch). Flat panel with a .src-stamp reading "Sourced · TCGCSV · <snapshot date from the data file>". Link to the set page.
-- HOME-02: the modeled preview module ships as an empty, hidden slot with its .model styling and the existing "Riftbound deck research / In development" copy shown inside it, with no chart and no figures, unless this PR's description quotes Kevyn approving a data source for it.
+- HOME-03: a sourced excerpt of the Delta Reign table, the top 5 cards by market price, with a .src-stamp reading "Sourced · TCGCSV · <snapshot date from the data file>" and a link to the set page. site/index.html is hand-written and no build step renders it today, so a hard-coded copy would go stale after the nightly price refresh. Exception to the do-not list, for this item only: extend scripts/build_sets.py (and no other script) to write the excerpt rows and the snapshot date into site/index.html between <!-- home-excerpt:start --> and <!-- home-excerpt:end --> marker comments, add a pytest that covers it, and say in the PR description that this is the one script change. No new data fields, no client-side fetch, no change to how prices are fetched or calculated.
+- HOME-02: the modeled preview module ships visible, with its .model hatch and MODEL stamp, holding only the existing "Riftbound deck research / In development" copy: no chart and no figures, unless this PR's description quotes Kevyn approving a data source for them.
 - HOME-04: the existing "Behind the numbers" research block, plus the ledger summary: "38 claims audited" with one bar split 17 / 5 / 10 / 6 (Confirmed, Overstated, Materially wrong, Unsourced) from docs/fact-check-ledger.md's summary table. Unsourced is an outlined segment, not a fill.
 - AD-01: a reserved ad container (970x250 desktop, 300x250 mobile) between HOME-04 and HOME-05, with data-slot="AD-01", collapsed to zero height and hidden until an ad unit is wired. No ad code.
 - HOME-05: the guide library with the same 8 guides in 3 groups, one card style, no icon discs and no coloured top rules.

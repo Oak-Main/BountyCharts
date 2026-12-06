@@ -155,7 +155,7 @@ theme-color: #112920 (unchanged; the site already holds it)
 | CHROME-02 | Footer: manifesto card "No buy signals" (existing copy), legal links, publisher line | MODIFY | Same on every page, including guides and legal |
 | HOME-01 | Hero: headline slot (K: keep "A field guide to card prices." or Gemini's deck-cost line), one CTA to the set guide, set-card art right | MODIFY | Deck-cost line only when the tool exists |
 | HOME-02 | Modeled preview module: chart plus up to two figures on hatch, MODEL stamp in the module header | ADD (K, CC) | Replaces the four KPI tiles; single-axis small multiples, not dual axis |
-| HOME-03 | Sourced Delta Reign excerpt: top 5 by market, flat, SOURCED stamp with snapshot date | ADD | Binds to existing data only |
+| HOME-03 | Sourced Delta Reign excerpt: top 5 by market, flat, SOURCED stamp with snapshot date | ADD | Binds to existing data only; written into the hand-built home page by a small build_sets.py extension so the nightly refresh keeps it current (C2) |
 | HOME-04 | Ledger summary: 38 claims, four-part bar 17/5/10/6, link to ledger | MODIFY | Counts are sourced, so flat |
 | HOME-05 | Guide library (8 guides, 3 groups) | KEEP layout, restyle | One card style; drop the three top-rule colors and tinted icon discs |
 | DATA-01 | Set header: title, scope cue (141 cards · TCGCSV snapshot date), source stamp | MODIFY | "Snapshot", never "Live" |
