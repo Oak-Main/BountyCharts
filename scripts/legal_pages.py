@@ -17,8 +17,29 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TOKEN = re.compile(r"\{\{([A-Z_]+)\}\}")
+COPY_MARKER = re.compile(r"\[\[COPY:[^\]]*\]\]")
 TITLES = {"privacy": "Privacy Policy", "terms": "Terms of Use", "affiliate-disclosure": "Affiliate Disclosure"}
 AFF = re.compile(r"<a\b[^>]*(rel=\"[^\"]*\bsponsored\b[^\"]*\"|href=\"[^\"]*(amazon\.[a-z.]+/[^\"]*[?&]tag=|/go/)[^\"]*\")", re.I)
+
+# Copy the site's author has not written yet is left as a [[COPY: ...]] marker.
+# A page that still carries one must not be indexed, so placeholder text can
+# never reach a search result. This is the rule scripts/build_sets.py already
+# applies to the set pages; it applies here for the same reason.
+ROBOTS_INDEXABLE = "index,follow,max-image-preview:large"
+ROBOTS_HELD = "noindex,follow"
+
+
+def write_text(path: pathlib.Path, text: str) -> None:
+    """Write UTF-8 with LF endings.
+
+    pathlib.Path.write_text applies the platform newline translation, so on
+    Windows a "\n" in the source becomes "\r\n" on disk. The pages this script
+    writes are tracked with LF endings, so a Windows render would rewrite
+    every line of the file and show up as a whole-file diff. scripts/
+    build_sets.py writes its output the same way, for the same reason.
+    """
+    with open(path, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(text)
 
 
 def main(argv):
@@ -52,12 +73,19 @@ def main(argv):
             continue
         body = fill((ROOT / "legal" / "templates" / f"{page}.html").read_text(encoding="utf-8"))
         title = TITLES[page]
-        dest.write_text(f"""<!doctype html>
+        # The page says what it is in one line under its title in a search
+        # result. Until that line is written, it carries a marker instead --
+        # never invented copy.
+        description = f"[[COPY: meta description for {page}]]"
+        robots = ROBOTS_HELD if COPY_MARKER.search(body) or COPY_MARKER.search(description) else ROBOTS_INDEXABLE
+        write_text(dest, f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} - {cfg['site_name']}</title>
+<meta name="description" content="{description}">
+<meta name="robots" content="{robots}">
 <link rel="canonical" href="{cfg['site_url'].rstrip('/')}/{page}">
 <style>
   :root {{
@@ -91,7 +119,7 @@ def main(argv):
 </main>
 </body>
 </html>
-""", encoding="utf-8")
+""")
         print(f"legal_pages: wrote {dest.relative_to(ROOT)}")
 
     notice = (f'<p class="affiliate-disclosure-inline" style="font-size:.9em;opacity:.85">This page contains affiliate links. '
@@ -105,7 +133,7 @@ def main(argv):
         m = re.search(r"<main\b[^>]*>", h, re.I) or re.search(r"<body\b[^>]*>", h, re.I)
         if not m:
             continue
-        f.write_text(h[: m.end()] + notice + h[m.end():], encoding="utf-8")
+        write_text(f, h[: m.end()] + notice + h[m.end():])
         tagged += 1
     print(f"legal_pages: inline affiliate notice added to {tagged} page(s) with affiliate links")
     return 0
