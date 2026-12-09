@@ -10,7 +10,8 @@ Standard library only, matching the rest of the repo.
 Three things happen here, and only these three:
 
   1. Every data/sets/<slug>.json is rendered through templates/set.html into
-     site/sets/<slug>.html. A page that still carries an unfilled
+     site/sets/<slug>.html. Delta Reign also renders a printable checklist
+     from its numbered cards. A set page that still carries an unfilled
      [[COPY: ...]] marker is rendered `noindex,follow`, so placeholder text
      can never reach a search result; it becomes indexable again, with no
      other change, the moment the last marker is replaced.
@@ -49,6 +50,8 @@ SETS_OUT = SITE / "sets"
 SITE_URL = "https://bountycharts.com"
 
 TEMPLATE = TEMPLATES / "set.html"
+CHECKLIST_SET = "delta-reign"
+CHECKLIST_SLUG = f"{CHECKLIST_SET}-checklist"
 
 # Copy that the site's author has not written yet is left in the template as a
 # [[COPY: name]] marker (see tests/test_build_sets.py::CopyIsLeftForTheAuthor).
@@ -336,6 +339,24 @@ def build_scope(data: dict, slug: str | None = None) -> dict:
     return scope
 
 
+def checklist_rows(cards: list[dict]) -> list[dict]:
+    """Use the full printed number as the identity, regardless of finish or price."""
+    by_number = {}
+    for card in cards:
+        number = card.get("print_number")
+        if not number:
+            continue
+        row = {field: card.get(field) for field in ("print_number", "name", "rarity")}
+        if by_number.setdefault(number, row) != row:
+            raise ValueError(f"conflicting card details for collector number {number}")
+
+    def collector_order(row):
+        parts = re.split(r"(\d+)", row["print_number"].casefold())
+        return tuple(int(part) if part.isdecimal() else part for part in parts)
+
+    return sorted(by_number.values(), key=collector_order)
+
+
 # ---------------------------------------------------------------------------
 # Sitemap
 # ---------------------------------------------------------------------------
@@ -462,15 +483,36 @@ def main(argv: list[str] | None = None) -> int:
     SETS_OUT.mkdir(parents=True, exist_ok=True)
 
     managed: dict[str, dict] = {}
+    checklist_out = SETS_OUT / f"{CHECKLIST_SLUG}.html"
+    checklist_rendered = False
     rendered = 0
 
     for path in sorted(DATA.glob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
         slug = data.get("slug") or path.stem
-        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) or slug in managed:
+        if (not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug)
+                or slug in managed or slug == CHECKLIST_SLUG):
             print(f"FAIL  {path.name}: invalid or duplicate set slug {slug!r}")
             return 1
         scope = build_scope(data, slug)
+        if slug == CHECKLIST_SET:
+            try:
+                rows = checklist_rows(scope["cards"])
+            except ValueError as exc:
+                print(f"FAIL  {path.name}: {exc}")
+                return 1
+            if rows:
+                checklist_template = (TEMPLATES / "set-checklist.html").read_text(encoding="utf-8")
+                scope["checklist_path"] = f"/sets/{CHECKLIST_SLUG}"
+                write_text(checklist_out, render(checklist_template, {
+                    "set": scope["set"],
+                    "set_path": f"/sets/{slug}",
+                    "canonical_url": SITE_URL + scope["checklist_path"],
+                    "card_count": len(rows),
+                    "cards": rows,
+                }))
+                checklist_rendered = True
+
         out = SETS_OUT / f"{slug}.html"
         page = render(template, scope)
         unresolved = sorted(set(COPY_MARKER_RE.findall(page)))
@@ -496,7 +538,10 @@ def main(argv: list[str] | None = None) -> int:
             print(f"hold  {slug}: {len(unresolved)} unfilled copy marker(s) "
                   f"({', '.join(unresolved)}) -> noindex, kept out of the sitemap")
 
-    orphaned = sorted(p.name for p in SETS_OUT.glob("*.html") if p.stem not in managed)
+    if not checklist_rendered:
+        checklist_out.unlink(missing_ok=True)
+    expected = managed.keys() | ({CHECKLIST_SLUG} if checklist_rendered else set())
+    orphaned = sorted(p.name for p in SETS_OUT.glob("*.html") if p.stem not in expected)
     if orphaned:
         print("FAIL  set pages without source data: " + ", ".join(orphaned))
         return 1

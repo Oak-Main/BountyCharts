@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ set.short_name }} printable checklist | BountyCharts</title>
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="{{ canonical_url }}">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #FAFAF8;
+    --ink: #14181E;
+    --muted: #59616E;
+    --rule: #D4D7D9;
+    --accent: #966C1D;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: ui-monospace, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0E1116;
+      --ink: #E9ECF1;
+      --muted: #99A2B0;
+      --rule: #343B44;
+      --accent: #D9A94F;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 1rem/1.5 var(--sans);
+  }
+  main {
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 1.5rem clamp(.75rem, 4vw, 1.5rem) 3rem;
+  }
+  a { color: var(--accent); text-underline-offset: .2em; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  h1 {
+    margin: .65rem 0 .25rem;
+    font-size: clamp(1.65rem, 4.5vw, 2.5rem);
+    line-height: 1.15;
+  }
+  .summary { margin: 0; color: var(--muted); font-family: var(--mono); }
+  .print-instructions { margin: .75rem 0 1.25rem; color: var(--muted); }
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: .875rem;
+  }
+  .check-column { width: 3rem; }
+  .number-column { width: 4.8rem; }
+  .rarity-column { width: 27%; }
+  th, td {
+    padding: .45rem .35rem;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+  }
+  thead th { border-bottom-color: currentColor; }
+  .check-cell { text-align: center; }
+  .number { font-family: var(--mono); white-space: nowrap; }
+  .box {
+    display: inline-block;
+    width: 1.15rem;
+    height: 1.15rem;
+    border: 1px solid currentColor;
+    vertical-align: middle;
+  }
+  .print-heading { display: none; }
+  @page { margin: .5in; }
+  @media print {
+    :root {
+      color-scheme: light;
+      --bg: #FFF;
+      --ink: #000;
+      --rule: #999;
+      print-color-adjust: economy;
+    }
+    main { max-width: none; padding: 0; }
+    .screen-only { display: none; }
+    table { font: 10pt/1.25 Arial, sans-serif; }
+    .check-column { width: .56in; }
+    .number-column { width: 1in; }
+    .rarity-column { width: 1.5in; }
+    th, td { padding: 3.5pt 6pt; border-width: .5pt; }
+    th + th, td + td { border-left: .5pt solid var(--rule); }
+    thead { display: table-header-group; }
+    tr { break-inside: avoid; }
+    .print-heading { display: table-row; }
+    .print-heading th { padding: 0 0 6pt; font-size: 15pt; }
+    .print-heading span { font-size: 9pt; font-weight: 400; margin-left: 10pt; }
+    .box { display: block; width: .27in; height: .27in; margin: auto; border-width: .8pt; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="screen-only">
+    <a href="{{ set_path }}">Back to {{ set.short_name }}</a>
+    <h1>{{ set.short_name }} printable checklist</h1>
+    <p class="summary">{{ set.set_code }} · {{ card_count }} numbered cards</p>
+    <p class="print-instructions">Print on US Letter or A4 with browser headers, footers, and backgrounds off. Mark the boxes by hand.</p>
+  </header>
+  <table aria-label="{{ set.short_name }} card checklist">
+    <colgroup>
+      <col class="check-column">
+      <col class="number-column">
+      <col>
+      <col class="rarity-column">
+    </colgroup>
+    <thead>
+      <tr class="print-heading">
+        <th colspan="4">{{ set.short_name }} checklist <span>BountyCharts · {{ set.set_code }} · {{ card_count }} numbered cards</span></th>
+      </tr>
+      <tr>
+        <th class="check-cell" scope="col">Mark</th>
+        <th scope="col">Number</th>
+        <th scope="col">Name</th>
+        <th scope="col">Rarity</th>
+      </tr>
+    </thead>
+    <tbody>
+{{#each cards}}
+      <tr>
+        <td class="check-cell"><span class="box" aria-hidden="true"></span></td>
+        <td class="number">{{ print_number }}</td>
+        <td>{{ name }}</td>
+        <td>{{ rarity }}</td>
+      </tr>
+{{/each}}
+    </tbody>
+  </table>
+</main>
+</body>
+</html>
