@@ -331,6 +331,7 @@
 
   <section>
     <h2>Card list</h2>
+    {{#if checklist_path}}<p><a href="{{ checklist_path }}">Printable checklist</a></p>{{/if}}
     <div class="tablewrap">
     <table>
       <caption>{{ set.name }} — {{ cards_listed }} cards</caption>
