@@ -52,9 +52,10 @@ Keep every existing word, link and CTA. Same do-not list and checks as C1, with 
 Repository: Oak-Main/BountyCharts. Create branch design/hatchmark-c3-set-guides from main after C2 is merged. Open a DRAFT pull request titled "Visual: Hatchmark set template and guides (C3)". Do not merge.
 
 1. templates/set.html to design/comps/comp-bountycharts.com-data.html:
-   - DATA-01: the set header with a .src-stamp built from the existing snapshot timestamp field ("Sourced · TCGCSV · <date> <time> UTC"). "Free guide · non-commercial" as plain muted text, not a pill. Nothing anywhere reads "Live" or "Verified".
-   - DATA-05: the six set facts in one 6x1 row on desktop and 2x3 on mobile, with no empty cell; keep the rarity-mix line.
-   - DATA-03: the card table sorted by market price descending by default at build time; right-aligned Red Hat Mono numerals; sticky header; hairline rows; ▲▼ glyphs wherever colour signals direction. Under 600px wide, each row renders as a key-value card (card name and number, then Market as the largest figure, then Low, Rarity, Printing) using CSS on the same markup. Keep every column the data has today.
+   - DATA-01: the set header with a .src-stamp built from the existing snapshot timestamp field ("Sourced · TCGCSV · <date> <time> UTC"; under 600px the short form "Sourced · TCGCSV · <date>", wrapping at its middle dots, never overflowing the column). In the same row: "Free guide · non-commercial" as plain muted text, not a pill, and a "Printable checklist" text link to the existing /sets/delta-reign-checklist route. Then the set description. Nothing anywhere reads "Live" or "Verified".
+   - DATA-05: desktop, the six set facts in one 6x1 row about 96px tall, values bottom-aligned, the first label shortened to "Set code". Under 600px, a two-line key-value strip (set code and release date; cards listed and snapshot date and time), so the first card row sits above 844px at 390x844; official size and price source move to DATA-08 there.
+   - DATA-08: the existing collector note and rarity-mix line, moved to after the card table, words unchanged.
+   - DATA-03: the card table sorted by market price descending by default at build time; right-aligned Red Hat Mono numerals; sticky header; hairline rows; ▲▼ glyphs wherever colour signals direction. Every card name keeps its existing tcgplayer.com link and href: ink text, a 2px accent underline (4px offset) on hover and focus-visible, no icon. Under 600px wide, each row renders as a key-value card (card name and number, then Market as the largest figure, then Low, Rarity, Printing) using CSS on the same markup. Keep every column the data has today.
    - DATA-06 and DATA-07 (price verdict notes, sealed product table): content unchanged; they take the shared tokens only.
    - Do not build DATA-02 (search, filters, sort controls) or DATA-04 (inspector rail): both need behaviour and definitions that are Claude Code's build after Kevyn approves them.
    - No ad slots on Pokémon pages.
@@ -66,7 +67,7 @@ Repository: Oak-Main/BountyCharts. Create branch design/hatchmark-c3-set-guides 
    - AD-04: on Riftbound guide pages only, a reserved ad container after roughly the first 400 words of body (728x90 desktop, 300x250 mobile), data-slot="AD-04", collapsed and hidden until an ad unit is wired. None on any Pokémon page.
 3. Re-render with scripts/build_sets.py from the current data file.
 
-Do not add search, filters, sort controls, spread, 7-day change, reprint risk, card images, affiliate parameters or any new data field. Same do-not list and checks as C1, with set page and guide screenshots at 1440x900 and 390x844 in the PR body.
+Do not add search, filters, sort controls, spread, 7-day change, reprint risk, card images, affiliate parameters or any new data field. Same do-not list and checks as C1, with set page and guide screenshots at 1440x900 and 390x844 in the PR body. On the set page, the 390x844 screenshot must show the first card row above the fold and no element wider than the viewport; the 1440x900 one must show at least three card rows.
 ```
 
 ---

@@ -24,6 +24,8 @@ Source: Osaka plan review of Gemini's "Obsidian Market Terminal" (Oak-Main/Osaka
 
 **v1.1 (2026-12-06):** Kevyn approved the Hatchmark direction ("Build Hatchmark too") and the comps ("Approved, ads as set"). Ads: AD-01 on home and AD-04 on Riftbound guides; none on Pokémon pages. Comps in `design/comps/`. Build prompts in `design/prompts/CODEX_PROMPTS.md`. Nothing else changed from v1.0.
 
+**Amended 2026-12-12 (DATA comp v1.1):** per the Dec 11 kit review on PR #30: mobile facts strip and a new DATA-08 for the collector note so data reaches the first screen; short stamp at 390; a 'Printable checklist' link in DATA-01 (route from PR #31); card names keep their tcgplayer.com links with a specified hover and focus treatment.
+
 ## §0 Header
 
 - **Domain:** bountycharts.com · **Date:** 2026-12-06 (PT) · **Mode:** quick, as a plan review of Gemini's "Obsidian Market Terminal" plus its five concept images.
@@ -158,11 +160,12 @@ theme-color: #112920 (unchanged; the site already holds it)
 | HOME-03 | Sourced Delta Reign excerpt: top 5 by market, flat, SOURCED stamp with snapshot date | ADD | Binds to existing data only; written into the hand-built home page by a small build_sets.py extension so the nightly refresh keeps it current (C2) |
 | HOME-04 | Ledger summary: 38 claims, four-part bar 17/5/10/6, link to ledger | MODIFY | Counts are sourced, so flat |
 | HOME-05 | Guide library (8 guides, 3 groups) | KEEP layout, restyle | One card style; drop the three top-rule colors and tinted icon discs |
-| DATA-01 | Set header: title, scope cue (141 cards · TCGCSV snapshot date), source stamp | MODIFY | "Snapshot", never "Live" |
+| DATA-01 | Set header: title, scope cue (141 cards · TCGCSV snapshot date), source stamp, 'Printable checklist' link (K words) | MODIFY | "Snapshot", never "Live". Mobile stamp in short form, wraps at its dots |
 | DATA-02 | Controls: search, rarity pills, sort | ADD (CC) | Visual only after logic exists (T-14) |
-| DATA-03 | Card table: #, card, rarity, printing, market, low; right-aligned mono; sticky header; default sort market desc | MODIFY | Mobile: key-value card rows, market first |
+| DATA-03 | Card table: #, card, rarity, printing, market, low; right-aligned mono; sticky header; default sort market desc | MODIFY | Mobile: key-value card rows, market first. Card names keep their tcgplayer.com links: ink, accent underline on hover and focus, no icon |
 | DATA-04 | Inspector rail: selected card, market vs low, derived metrics on hatch | ADD (CC, K) | Desktop right rail; mobile below the table as a sheet |
-| DATA-05 | Set facts grid | MODIFY | Fix the empty grey cell [D-set-1]: 6 facts in a 3×2 or 6×1 grid |
+| DATA-05 | Set facts | MODIFY | Desktop: one 6×1 row about 96px, label 'Set code'. Mobile: two-line key-value strip so the first card sits above 844px |
+| DATA-08 | Collector notes and rarity mix | MODIFY | Moved from DATA-01 and DATA-05 to after the table, words unchanged |
 | DATA-06 | Price verdict notes | KEEP | Restyle only; word count unchanged |
 | ART-01 | Guide pages: chrome, H1, dek, prose measure 68ch | MODIFY | Today no header or footer [D-art-1] |
 | RES-01 | On-domain ledger page | ADD (CC, K) | Real rows from `docs/fact-check-ledger.md`, never Gemini's |

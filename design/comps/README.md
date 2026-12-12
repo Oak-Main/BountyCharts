@@ -11,7 +11,7 @@ Copied from Oak-Main/Osaka- PR #15 after approval. Build prompts: `design/prompt
 | Comp ID | Archetype | Viewports | Sections | Status |
 |---|---|---|---|---|
 | comp-bountycharts.com-home | HOME | desktop 1440, mobile 390 | CHROME-01, HOME-01, HOME-03, HOME-02, HOME-04, AD-01, HOME-05, CHROME-02 | approved 2026-12-06 |
-| comp-bountycharts.com-data | DATA (set guide, `/sets/delta-reign/`) | desktop 1440, mobile 390 | CHROME-01, DATA-01, DATA-05, DATA-02, DATA-03, DATA-04, DATA-06 (keep), DATA-07 (keep), CHROME-02 | approved 2026-12-06 |
+| comp-bountycharts.com-data | DATA (set guide, `/sets/delta-reign/`) | desktop 1440, mobile 390 | CHROME-01, DATA-01, DATA-05, DATA-02, DATA-03, DATA-04, DATA-08, DATA-06 (keep), DATA-07 (keep), CHROME-02 | v1.1, 2026-12-12: approved 2026-12-06, amended per the Dec 11 kit review |
 | comp-bountycharts.com-art | ART (field guide, `/riftbound-card-price-guide`) | desktop 1440, mobile 390 | CHROME-01, ART-01, ART-02, ART-02b (keep), ART-04, ART-03, CHROME-02 | approved 2026-12-06 |
 | comp-bountycharts.com-og | OG | 1200×630 | OG-01 site default, OG-02 set guide | approved 2026-12-06 |
 
@@ -28,6 +28,17 @@ Set-guide and home tables use the real Delta Reign rows from `Oak-Main/BountyCha
 3. **AD-01 added on home and AD-04 on Riftbound guides.** Both below the fold. No ad slot on the Pokémon set page: the repo treats Pokémon as non-commercial. Whether home carries ads: K.
 4. **ART-04 "In this guide" added.** A sticky table of contents from the guide's own four H2s (desktop rail, mobile toggle row).
 5. **DATA-07 sealed product** registered as KEEP; the live set page has the table and the review did not list it.
+
+## v1.1 of the DATA comp (2026-12-12)
+
+The Dec 11 kit review on PR #30 rendered the DATA comp at 1440 and 390 and asked for four changes. All four are in v1.1:
+
+1. **Mobile fold.** DATA-05 is a two-line key-value strip on mobile, and the collector note and rarity mix move to a new DATA-08 after the table, so the first card row sits above 844px. Official size and price source move into DATA-08 on mobile.
+2. **Stamp at 390.** The mobile stamp is the short form `Sourced · TCGCSV · 14 NOV 2026` and wraps at its middle dots, in DATA-01 and the DATA-04 sheet; the time stays in the DATA-05 strip.
+3. **Printable checklist.** A "Printable checklist" text link sits in DATA-01's stamp row, desktop and mobile, for `/sets/delta-reign-checklist` (PR #31). Link words are Kevyn's (K).
+4. **Card links.** Every card name stays its tcgplayer.com link: ink text, a 2px accent underline on hover and focus, no icon. Row two of the desktop table shows the hover state.
+
+Also from the review's build notes: "TCGplayer set code" is shortened to "Set code", the desktop facts row is about 96px with bottom-aligned values, and the desktop H1 measure is wider, so three or more card rows sit above the 900px fold. Fold positions are estimated from the type scale; this session still has no headless browser.
 
 ## Quality gate
 
