@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>comp-bountycharts.com-og · Osaka</title>
+<!--
+==========================================================================
+COMP SHELL v1.1 · Osaka
+Design artifact only. Never production code. Claude Code reads values and
+layout from this file and re-implements within UE conventions.
+
+HOW TO FILL:
+1. Paste the Blueprint §5.1 TOKEN CARD verbatim into the block below.
+2. Replace the Google Fonts link with the Token Card families.
+3. Set the :root token values. Do not add colors beyond the card.
+4. Build sections inside .frame[data-viewport=desktop] then, separately,
+   inside .frame[data-viewport=mobile]. Never resize one into the other.
+   <section class="sec" data-id="HOME-01" data-change="modify">…</section>
+   data-change: keep | modify | add | remove
+   keep sections need no content — set height with style="--h:420px".
+5. Callouts: <b class="co" data-n="1"></b> inside a section; list them
+   in the CALLOUTS block at the bottom with the same numbers.
+6. Fill the MANIFEST (script#osaka-manifest at the bottom) — it is the
+   machine-readable change register. The table and callout list render
+   from it; the dashboard parses it. Every section in either frame must
+   appear in manifest.sections; unregistered IDs are flagged in red.
+7. Placeholders: <div class="img" data-slot="IMG-01 · 21:9 · 2000×857 · steam off cast iron" style="--ar:21/9"></div>
+   <div class="ad" data-slot="AD-01 · 300×250" style="--h:300px"></div>
+   Indicative copy: add class="ind" to any text block Kevyn will replace.
+
+TOKEN CARD · bountycharts.com · v1.0 (approved for comps 2026-12-06)
+Display: Big Shoulders Display — 800 (H1, H2, section labels; H1 uppercase allowed, max 2 lines)
+Text: Red Hat Text — 400, 500
+Mono: Red Hat Mono — 500 (prices, deltas, IDs, dates; tabular numerals)
+Fallbacks: display→Arial Narrow-metric condensed; text→Arial-metric sans; mono→Menlo-metric
+Scale (px): 12 · 14 · 16 · 18 · 22 · 28 · 40 · 56   base 16/1.55 · mobile H1 36
+Colors: bg #0D1A15 · surface #13241D · ink #EDEAE0 · muted #A3B1A9 · line #2A3D34 · accent #B9A6FF · accent-ink #0D1A15
+Semantic (data glyphs only): up #79C99E ▲ · down #F08A7E ▼ · model hatch = muted at 22% on surface, 45°, 6px pitch
+Contrast: ink/bg 14.8:1 · ink/surface 13.4:1 · muted/bg 8.0:1 · accent/bg 8.5:1 · accent-ink/accent 8.5:1 · up/bg 9.1:1 · down/bg 7.4:1
+Spacing unit: 8px · section scale desktop 48/80/120 · mobile 32/48/72
+Grid: 12 col / 24px gutter @1440, max 1320 · 4 col / 16px gutter @390
+Radius: 4px · Elevation: hairline borders only (line), no shadows, no glows
+theme-color: #112920 (unchanged)
+==========================================================================
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Red+Hat+Mono:wght@500&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== TOKENS — values from the Token Card only ===== */
+:root{
+  --font-display:"Big Shoulders Display","Arial Narrow",sans-serif;
+  --font-text:"Red Hat Text",Arial,sans-serif;
+  --font-mono:"Red Hat Mono",Menlo,monospace;
+  --bg:#0D1A15; --surface:#13241D; --ink:#EDEAE0; --muted:#A3B1A9; --line:#2A3D34;
+  --accent:#B9A6FF; --accent-ink:#0D1A15; --up:#79C99E; --down:#F08A7E;
+  --s0:12px; --s1:16px; --s14:14px; --s2:18px; --s3:22px; --s4:28px; --s5:40px; --s6:56px; --m1:36px;
+  --unit:8px; --radius:4px;
+  --gutter:24px; --prose:68ch;
+}
+
+/* ===== VIEWER CHROME — do not edit ===== */
+html,body{margin:0;background:#161616;color:#e8e8e8;font:14px/1.45 system-ui,sans-serif}
+.viewer{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 14px;background:#0e0e0e;border-bottom:1px solid #2a2a2a}
+.viewer strong{font-weight:600;font-family:ui-monospace,monospace}
+.viewer-meta{color:#8a8a8a;margin-right:auto}
+.viewer-controls{display:flex;gap:6px;flex-wrap:wrap}
+.viewer-controls button{background:#242424;color:#e8e8e8;border:1px solid #3a3a3a;border-radius:4px;padding:6px 10px;font:600 12px/1 system-ui;cursor:pointer}
+.viewer-controls button.on{background:#e8e8e8;color:#111}
+.stage{padding:16px;overflow:auto}
+.frame-wrap{position:relative;overflow:hidden;margin:0 auto}
+.frame{position:relative;transform-origin:top left;background:var(--bg);color:var(--ink);font-family:var(--font-text);font-size:var(--s1);line-height:1.55;box-shadow:0 0 0 1px #333}
+.frame[data-viewport=desktop]{width:1440px}
+.frame[data-viewport=mobile]{width:390px}
+.frame *{box-sizing:border-box}
+.fold{position:absolute;left:0;right:0;height:0;border-top:2px dashed #ff3b3b;z-index:8;pointer-events:none}
+.fold::after{content:"FOLD";position:absolute;right:8px;top:-20px;font:700 11px/1 system-ui;letter-spacing:.08em;color:#fff;background:#ff3b3b;padding:4px 6px;border-radius:3px}
+
+/* sections and change status */
+.sec{position:relative}
+.sec[data-change=keep]{min-height:var(--h,320px);background:repeating-linear-gradient(45deg,#e6e3dd 0 12px,#efece6 12px 24px);border-top:1px dashed #b5b0a7;border-bottom:1px dashed #b5b0a7;display:flex;align-items:center;justify-content:center;color:#6b665f;font:600 14px/1 system-ui}
+.sec[data-change=keep]::before{content:"as-is · " attr(data-id)}
+.sec[data-change=remove]{display:none}
+body.delta .sec[data-change=remove]{display:block;opacity:.6}
+body.delta .sec[data-change=remove]::before{content:"";position:absolute;inset:0;z-index:7;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(178,58,44,.45) 14px 17px);pointer-events:none}
+body.delta .sec{outline:2px solid rgba(0,0,0,.28);outline-offset:-2px}
+body.delta .sec::after{content:attr(data-change) " · " attr(data-id);position:absolute;top:8px;left:8px;z-index:9;font:700 11px/1 system-ui;letter-spacing:.08em;text-transform:uppercase;padding:5px 7px;border-radius:3px;color:#fff;background:#666}
+body.delta .sec[data-change=add]::after{background:#1F7A4D}
+body.delta .sec[data-change=modify]::after{background:#B7791F}
+body.delta .sec[data-change=remove]::after{background:#B23A2C}
+
+/* callouts */
+.co{position:absolute;z-index:10;top:8px;right:8px;width:24px;height:24px;border-radius:50%;background:#111;color:#fff;font:700 12px/24px system-ui;text-align:center;box-shadow:0 0 0 2px #fff}
+.co::before{content:attr(data-n)}
+
+/* placeholders */
+.img{position:relative;background:color-mix(in srgb,var(--accent) 12%,var(--surface));border:1px solid var(--line);aspect-ratio:var(--ar,16/9);display:flex;align-items:flex-end;padding:12px;color:var(--muted);font:600 12px/1.3 var(--font-mono)}
+.img::before{content:attr(data-slot)}
+.ad{background:#ececec;border:1px dashed #b9b9b9;color:#777;min-height:var(--h,250px);display:grid;place-items:center;font:600 12px/1 system-ui}
+.ad::before{content:attr(data-slot) " · reserved"}
+.ind{position:relative}
+.ind::after{content:"indicative";position:absolute;top:-10px;right:0;font:700 9px/1 system-ui;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:#8a8a8a;padding:3px 5px;border-radius:2px}
+body:not(.delta) .ind::after{display:none}
+
+/* register */
+.register{max-width:1100px;margin:24px auto 64px;padding:0 16px}
+.register h2{font:600 15px/1.2 system-ui;margin:24px 0 10px;color:#fff}
+.register table{width:100%;border-collapse:collapse;font-size:13px}
+.register th,.register td{text-align:left;padding:8px 10px;border-bottom:1px solid #2c2c2c;vertical-align:top}
+.register th{color:#9a9a9a;font-weight:600}
+.register .st{font:700 11px/1 system-ui;letter-spacing:.08em;text-transform:uppercase;padding:4px 6px;border-radius:3px;color:#fff;background:#666}
+.register .st.add{background:#1F7A4D}.register .st.modify{background:#B7791F}.register .st.remove{background:#B23A2C}
+.register ol{padding-left:20px}
+.register li{margin:6px 0}
+.register .check{font:600 12px/1.4 system-ui;color:#9a9a9a}.register .check.bad{color:#ff6b6b}
+
+/* ===== COMP STYLES — Osaka writes below this line, using tokens only ===== */
+.frame{font-variant-numeric:tabular-nums}
+.frame a{color:inherit}
+.wrap{max-width:1320px;margin:0 auto;padding:0 60px}
+.mw{padding:0 16px}
+/* chrome */
+.hdr{position:relative;border-bottom:1px solid var(--line);background:var(--bg)}
+.hdr .row{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:22px;height:22px;flex:none}
+.word{font-family:var(--font-display);font-weight:800;font-size:var(--s4);letter-spacing:.01em;line-height:1;text-transform:uppercase}
+.nav{display:flex;gap:32px;list-style:none;margin:0;padding:0;font-size:var(--s14);font-weight:500}
+.nav a{text-decoration:none;color:var(--muted)}
+.nav a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent);padding-bottom:6px}
+.sticky-tag{position:absolute;right:8px;bottom:-22px;font:500 11px/1 var(--font-mono);color:var(--muted)}
+.m-nav{display:flex;gap:24px;overflow:hidden;font-size:var(--s14);font-weight:500;padding:0 16px 12px;color:var(--muted)}
+.m-nav .on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
+/* type */
+.kick{font:500 var(--s0)/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px;margin:0 0 24px}
+.kick::before{content:"";width:32px;height:1px;background:var(--muted)}
+h1.d{font-family:var(--font-display);font-weight:800;font-size:var(--s6);line-height:.98;letter-spacing:.005em;text-transform:uppercase;margin:0 0 24px}
+h2.d{font-family:var(--font-display);font-weight:800;font-size:var(--s5);line-height:1;text-transform:uppercase;margin:0}
+h3.d{font-family:var(--font-display);font-weight:800;font-size:var(--s4);line-height:1;text-transform:uppercase;margin:0 0 8px}
+.lede{font-size:var(--s2);color:var(--muted);max-width:44ch;margin:0 0 32px}
+.label{font:500 var(--s0)/1.2 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--font-mono);font-weight:500}
+.muted{color:var(--muted)}
+/* actions */
+.btn{display:inline-block;padding:16px 24px;border-radius:var(--radius);background:var(--accent);color:var(--accent-ink)!important;font-weight:500;text-decoration:none;font-size:var(--s1)}
+.tlink{font-weight:500;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:6px;text-decoration-thickness:2px}
+.actions{display:flex;gap:32px;align-items:center}
+/* provenance */
+.stamp{display:inline-flex;gap:8px;align-items:center;font:500 var(--s0)/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:2px;padding:6px 8px;white-space:nowrap}
+.stamp b{color:var(--ink);font-weight:500}
+.hatch{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--muted) 22%,transparent) 0 1px,transparent 1px 6px),var(--surface)}
+.stamp.model{color:var(--ink);border-color:color-mix(in srgb,var(--muted) 60%,transparent);background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--muted) 30%,transparent) 0 1px,var(--bg) 1px 5px)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 24px;border-bottom:1px solid var(--line)}
+.pbody{padding:24px}
+/* tables */
+table.t{width:100%;border-collapse:collapse;font-size:var(--s14)}
+table.t th{font:500 var(--s0)/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}
+table.t td{padding:12px 8px;border-bottom:1px solid var(--line)}
+table.t .n{text-align:right;font-family:var(--font-mono);font-weight:500}
+table.t .id{font-family:var(--font-mono);color:var(--muted);font-size:var(--s0)}
+table.t tr.sel td{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+table.t tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+/* ledger bar */
+.lbar{display:flex;height:12px;gap:2px;margin:16px 0 16px}
+.lbar i{display:block;height:100%}
+.v-c{background:var(--up)} .v-o{background:var(--muted)} .v-w{background:var(--down)} .v-u{border:1px solid var(--muted);background:transparent}
+.legend{display:grid;grid-template-columns:repeat(4,auto);gap:8px 24px;font-size:var(--s14)}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:10px;height:10px;display:inline-block}
+/* lists */
+.rows a{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid var(--line);text-decoration:none;font-weight:500}
+.rows a::after{content:"→";color:var(--accent);font-family:var(--font-mono)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:32px}
+.card p{color:var(--muted);margin:0 0 16px;font-size:var(--s14)}
+/* footer */
+.ftr{border-top:1px solid var(--line);padding:80px 0 48px}
+.manifesto{border:1px solid var(--line);border-left:3px solid var(--accent);padding:32px;max-width:640px;margin-bottom:48px}
+.manifesto p{color:var(--muted);margin:8px 0 0}
+.fbar{display:flex;justify-content:space-between;align-items:flex-start;gap:48px;border-top:1px solid var(--line);padding-top:24px;font-size:var(--s0);color:var(--muted)}
+.fbar nav{display:flex;gap:24px;font-size:var(--s14);color:var(--ink);white-space:nowrap}
+.fbar nav a{text-decoration:none}
+/* charts */
+.chart{display:block;width:100%}
+.chart text{font:500 11px var(--font-mono);fill:var(--muted)}
+/* mobile cards */
+.kv{border-top:1px solid var(--line);padding:16px 0}
+.kv .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.kv .nm{font-weight:500}
+.kv .mk{font:500 var(--s3)/1 var(--font-mono)}
+.kv dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:8px 0 0;font-size:var(--s14)}
+.kv dt{color:var(--muted)} .kv dd{margin:0;font-family:var(--font-mono)}
+/* fields */
+.field{display:flex;align-items:center;gap:12px;border:1px solid color-mix(in srgb,var(--muted) 45%,var(--bg));border-radius:var(--radius);padding:12px 16px;color:var(--muted);font-size:var(--s14);background:var(--bg)}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:var(--radius);padding:8px 12px;font-size:var(--s14);font-weight:500;color:var(--muted)}
+.chip.on{border-color:var(--accent);color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);border-radius:var(--radius)}
+.facts div{padding:16px;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts .v{font:500 var(--s2)/1.2 var(--font-mono);margin-top:8px;color:var(--ink)}
+.prose{max-width:var(--prose);font-size:var(--s2);line-height:1.65}
+.prose h2{font-family:var(--font-display);font-weight:800;text-transform:uppercase;font-size:var(--s4);line-height:1.05;margin:48px 0 16px}
+.prose p{margin:0 0 20px}
+.crumb{font:500 var(--s0)/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 24px}
+.crumb a{text-decoration:none}
+
+</style>
+</head>
+<body class="fit">
+
+<header class="viewer">
+  <strong id="viewer-title">comp-bountycharts.com-og</strong>
+  <span class="viewer-meta" id="viewer-meta">v1.0 · 2026-12-06 · Osaka</span>
+  <div class="viewer-controls">
+    <button data-view="desktop" class="on">Desktop 1440</button>
+    
+    <button data-toggle="delta">Delta</button>
+    <button data-toggle="fit" class="on">Fit</button>
+  </div>
+</header>
+
+<main class="stage">
+  <div class="frame-wrap" data-viewport="desktop">
+    <div class="frame" data-viewport="desktop" data-width="1200" style="width:1200px">
+      
+<div style="background:var(--bg)"><section class="sec" data-id="OG-01" data-change="add" style="width:1200px;height:630px;overflow:hidden;border-bottom:8px solid var(--line)"><b class="co" data-n="1"></b>
+<div style="height:100%;display:grid;grid-template-columns:1fr 360px">
+<div style="padding:64px 0 56px 72px;display:flex;flex-direction:column;justify-content:space-between">
+<a class="brand"><svg class="mark" style="width:36px;height:36px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 23 12 12 23 1 12Z" fill="none" stroke="#B9A6FF" stroke-width="2"/><path d="M12 7 17 12 12 17 7 12Z" fill="#EDEAE0"/></svg><span class="word" style="font-size:40px">BountyCharts</span></a>
+<div><div class="label" style="font-size:16px;margin-bottom:20px">Trading card research</div><div style="font-family:var(--font-display);font-weight:800;text-transform:uppercase;font-size:96px;line-height:.92;max-width:11ch">A field guide to card prices.</div></div>
+<div style="display:flex;gap:16px;align-items:center"><span class="stamp" style="font-size:14px;padding:8px 10px">No buy signals</span><span class="muted" style="font-size:18px">Sourced prices · open research</span></div></div>
+<div class="hatch" style="border-left:1px solid var(--line);position:relative"><div style="position:absolute;left:40px;bottom:56px;right:40px"><div class="mono" style="font-size:22px;color:var(--ink)">$301.97</div><div class="label" style="margin-top:8px">top market · 138/103</div></div></div>
+</div></section><section class="sec" data-id="OG-02" data-change="add" style="width:1200px;height:630px;overflow:hidden;border-bottom:8px solid var(--line)"><b class="co" data-n="2"></b>
+<div style="height:100%;display:grid;grid-template-columns:1fr 360px">
+<div style="padding:64px 0 56px 72px;display:flex;flex-direction:column;justify-content:space-between">
+<a class="brand"><svg class="mark" style="width:36px;height:36px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 23 12 12 23 1 12Z" fill="none" stroke="#B9A6FF" stroke-width="2"/><path d="M12 7 17 12 12 17 7 12Z" fill="#EDEAE0"/></svg><span class="word" style="font-size:40px">BountyCharts</span></a>
+<div><div class="label" style="font-size:16px;margin-bottom:20px">Set guide · Pokémon TCG</div><div style="font-family:var(--font-display);font-weight:800;text-transform:uppercase;font-size:96px;line-height:.92;max-width:11ch">Delta Reign card prices</div></div>
+<div style="display:flex;gap:16px;align-items:center"><span class="stamp" style="font-size:14px;padding:8px 10px">Sourced · <b>TCGCSV</b> · 14 Nov 2026</span><span class="muted" style="font-size:18px">141 cards · market and low</span></div></div>
+<div class="hatch" style="border-left:1px solid var(--line);position:relative"><div style="position:absolute;left:40px;bottom:56px;right:40px"><div class="mono" style="font-size:22px;color:var(--ink)">$301.97</div><div class="label" style="margin-top:8px">top market · 138/103</div></div></div>
+</div></section></div>
+    </div>
+  </div>
+
+</main>
+
+<section class="register">
+  <h2 id="register-title">Change register</h2>
+  <table id="register-table">
+    <thead><tr><th>ID</th><th>Section</th><th>Status</th><th>Note</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <h2>Callouts</h2>
+  <ol id="callout-list"></ol>
+  <h2>Assets and slots</h2>
+  <table id="asset-table">
+    <thead><tr><th>ID</th><th>Slot</th><th>Ratio</th><th>Pixels</th><th>Subject</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p id="manifest-check" class="check"></p>
+</section>
+
+<!-- ===== MANIFEST — canonical, machine-readable. Osaka fills this. ===== -->
+<script type="application/json" id="osaka-manifest">
+{
+  "schema": "osaka-comp/1.1",
+  "domain": "bountycharts.com",
+  "version": "1.0",
+  "date": "2026-12-06",
+  "blueprint_version": "1.0 (Quick Pass plan review 2026-12-06)",
+  "osaka_version": "1.2",
+  "verdict": "restyle",
+  "token_card_ref": "Osaka/audits/bountycharts.com/2026-12-06-review.md#5",
+  "comp": "comp-bountycharts.com-og",
+  "archetype": "OG",
+  "viewports": [
+    "og 1200×630"
+  ],
+  "sections": [
+    {
+      "id": "OG-01",
+      "name": "OG card, site default",
+      "status": "add",
+      "note": "Typographic: mark and wordmark, H1 in display caps, stance stamp; right third carries the hatch band as the site's signature. Replaces today's og-card image (CC swaps the asset)."
+    },
+    {
+      "id": "OG-02",
+      "name": "OG card, set guide",
+      "status": "add",
+      "note": "Set name in display caps, card count, SOURCED stamp with snapshot date. Figure in the band is the set's real top market price and must be generated from data at build time, never typed (CC)."
+    }
+  ],
+  "callouts": [
+    {
+      "n": 1,
+      "id": "OG-01",
+      "note": "Recognisable in a feed at thumbnail size: caps headline, lilac-outlined diamond, hatch band."
+    },
+    {
+      "n": 2,
+      "id": "OG-02",
+      "note": "A set card shows its source and date even in a share preview."
+    }
+  ],
+  "assets": [],
+  "ad_slots": []
+}
+</script>
+
+<script>
+(function(){
+  var body=document.body, stage=document.querySelector('.stage');
+  var wraps=Array.prototype.slice.call(document.querySelectorAll('.frame-wrap'));
+  function fit(){
+    var on=body.classList.contains('fit');
+    wraps.forEach(function(w){
+      var f=w.querySelector('.frame'), base=parseInt(f.getAttribute('data-width'),10);
+      var avail=stage.clientWidth-32;
+      var s=on?Math.min(1,avail/base):1;
+      f.style.transform='scale('+s+')';
+      w.style.width=(base*s)+'px';
+      w.style.height=(f.offsetHeight*s)+'px';
+    });
+  }
+  function show(view){
+    wraps.forEach(function(w){ w.hidden=(w.getAttribute('data-viewport')!==view); });
+    document.querySelectorAll('[data-view]').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-view')===view); });
+    fit();
+  }
+  document.querySelectorAll('[data-view]').forEach(function(b){ b.addEventListener('click',function(){ show(b.getAttribute('data-view')); }); });
+  document.querySelectorAll('[data-toggle]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var k=b.getAttribute('data-toggle');
+      body.classList.toggle(k); b.classList.toggle('on',body.classList.contains(k)); fit();
+    });
+  });
+  window.addEventListener('resize',fit);
+  if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(fit); }
+
+  function td(tr,text){ var c=document.createElement('td'); c.textContent=String(text); tr.appendChild(c); return c; }
+  /* manifest → register, callouts, assets, and an ID check */
+  var m=null;
+  try{ m=JSON.parse(document.getElementById('osaka-manifest').textContent); }catch(e){}
+  var check=document.getElementById('manifest-check');
+  if(!m){ check.textContent='Manifest missing or invalid JSON.'; check.className='check bad'; }
+  else{
+    document.getElementById('viewer-title').textContent=m.comp||'comp';
+    document.getElementById('viewer-meta').textContent='v'+(m.version||'')+' · '+(m.date||'')+' · Osaka';
+    document.getElementById('register-title').textContent='Change register — '+(m.domain||'')+' · '+(m.archetype||'')+' · v'+(m.version||'');
+    var tb=document.querySelector('#register-table tbody'); tb.replaceChildren();
+    (m.sections||[]).forEach(function(r){
+      var tr=document.createElement('tr');
+      td(tr,r.id); td(tr,r.name||'');
+      var stc=document.createElement('td'), st=document.createElement('span'); st.className='st '+String(r.status||''); st.textContent=r.status||''; stc.appendChild(st); tr.appendChild(stc);
+      var nc=td(tr,r.note||''); if(r.copy_indicative){ var em=document.createElement('em'); em.textContent=' Copy indicative — Kevyn writes final.'; nc.appendChild(em); }
+      tb.appendChild(tr);
+    });
+    var ol=document.getElementById('callout-list'); ol.replaceChildren();
+    (m.callouts||[]).forEach(function(c){ var li=document.createElement('li'); li.textContent=c.id+' — '+c.note; li.value=c.n; ol.appendChild(li); });
+    var at=document.querySelector('#asset-table tbody'); at.replaceChildren();
+    (m.assets||[]).forEach(function(a){ var tr=document.createElement('tr'); [a.id,a.slot,a.ratio,a.px,a.subject].forEach(function(v){ td(tr,v||''); }); at.appendChild(tr); });
+    var reg={}; (m.sections||[]).forEach(function(r){ reg[r.id]=r.status; });
+    var missing=[], mismatch=[];
+    document.querySelectorAll('.frame .sec[data-id]').forEach(function(el){
+      var id=el.getAttribute('data-id'), st=el.getAttribute('data-change');
+      if(!(id in reg)) missing.push(id); else if(reg[id]!==st && mismatch.indexOf(id)<0) mismatch.push(id);
+    });
+    if(missing.length||mismatch.length){
+      check.className='check bad';
+      check.textContent=(missing.length?'Unregistered sections: '+missing.join(', ')+'. ':'')+(mismatch.length?'Status mismatch (frame vs manifest): '+mismatch.join(', ')+'.':'');
+    } else { check.className='check'; check.textContent='Manifest check: all sections registered; statuses match.'; }
+  }
+  show('desktop');
+})();
+</script>
+</body>
+</html>
