@@ -8,6 +8,10 @@ on:
       - 'data/**'
       - 'templates/**'
       - 'scripts/validate_site.py'
+      - 'scripts/check_links.py'
+      - 'scripts/check_sitemap.py'
+      - 'scripts/check_pages.py'
+      - 'scripts/siteurls.py'
       - 'scripts/verify_live_set.py'
       - 'scripts/build_sets.py'
       - 'scripts/fetch_tcgcsv.py'
@@ -24,6 +28,10 @@ on:
       - 'data/**'
       - 'templates/**'
       - 'scripts/validate_site.py'
+      - 'scripts/check_links.py'
+      - 'scripts/check_sitemap.py'
+      - 'scripts/check_pages.py'
+      - 'scripts/siteurls.py'
       - 'scripts/verify_live_set.py'
       - 'scripts/build_sets.py'
       - 'scripts/fetch_tcgcsv.py'
@@ -62,6 +70,23 @@ jobs:
 
       - name: Validate site
         run: python3 scripts/validate_site.py
+
+      # The link graph of the build: every internal link resolves, every link
+      # points at the URL the site actually serves, every page is linked from
+      # somewhere, every image declares its size.
+      - name: Check internal links
+        run: python3 scripts/check_links.py
+
+      # The sitemap against the build: no entry without a page, no indexable
+      # page without an entry, no entry that redirects, no noindex page listed.
+      - name: Check sitemap
+        run: python3 scripts/check_sitemap.py
+
+      # How each page declares itself: a title, a meta description, a
+      # canonical that points at this page, and no unwritten copy left on an
+      # indexed page.
+      - name: Check page metadata
+        run: python3 scripts/check_pages.py
 
       - name: Legal pages (fail closed while any token is unresolved)
         run: python3 scripts/legal_pages.py --check

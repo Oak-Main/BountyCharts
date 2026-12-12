@@ -38,6 +38,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 BUILDER = ROOT / "scripts" / "build_sets.py"
 DATA = ROOT / "data" / "sets" / "delta-reign.json"
 PAGE = ROOT / "site" / "sets" / "delta-reign.html"
+CHECKLIST = ROOT / "site" / "sets" / "delta-reign-checklist.html"
 TEMPLATE = ROOT / "templates" / "set.html"
 WORKFLOW = ROOT / ".github" / "workflows" / "sets-prices.yml"
 
@@ -139,6 +140,8 @@ class SitemapIsGatedOnTheDataFile(unittest.TestCase):
             self.assertTrue(page.is_file(), "the page must still be rendered")
             self.assertIn("yet to report a market price", read(page))
             self.assertIn('content="noindex,follow"', read(page))
+            self.assertNotIn("Printable checklist", read(page))
+            self.assertFalse((root / CHECKLIST.relative_to(ROOT)).exists())
 
     def test_building_twice_does_not_duplicate_the_entry(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -422,10 +425,37 @@ class TheCommittedPageMatchesTheDataFile(unittest.TestCase):
             root = copy_repo(pathlib.Path(tmp))
             result = build_in(root)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            rebuilt = normalise(read(root / "site" / "sets" / "delta-reign.html"))
-        self.assertEqual(
-            normalise(read(PAGE)), rebuilt,
-            "site/sets/delta-reign.html is stale -- run python3 scripts/build_sets.py")
+            for path in (PAGE, CHECKLIST):
+                relative = path.relative_to(ROOT)
+                with self.subTest(page=relative):
+                    self.assertEqual(
+                        normalise(read(path)), normalise(read(root / relative)),
+                        f"{relative} is stale -- run python3 scripts/build_sets.py")
+
+    def test_checklist_uses_collector_numbers_independently_of_prices(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = copy_repo(pathlib.Path(tmp))
+            data_path = root / DATA.relative_to(ROOT)
+            data = json.loads(read(data_path))
+            cards = sorted(data["cards"], key=lambda card: card["number"])
+            unpriced = {**cards[0], "market_cents": None, "low_cents": None}
+            variant = {**unpriced, "print_number": "001a/103", "number": None}
+            data["cards"] = [variant, unpriced, *reversed(cards)]
+            data_path.write_text(json.dumps(data), encoding="utf-8")
+            result = build_in(root)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+            checklist = read(root / CHECKLIST.relative_to(ROOT))
+            rendered_rows = re.findall(
+                r'<td class="number">([^<]*)</td>\s*<td>([^<]*)</td>\s*<td>([^<]*)</td>',
+                checklist,
+            )
+            expected = [unpriced, variant, *cards[1:]]
+            self.assertEqual(
+                [tuple(map(html.unescape, row)) for row in rendered_rows],
+                [(row["print_number"], row["name"], row["rarity"]) for row in expected],
+            )
+            self.assertEqual(checklist.count('<span class="box"'), len(expected))
 
     def test_rebuilding_reproduces_the_committed_sitemap(self):
         with tempfile.TemporaryDirectory() as tmp:
