@@ -14,3 +14,19 @@
 # HTML stays revalidated so a deploy is visible immediately.
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
+
+# Agent Experience (AX) Markdown mirrors and llms.txt index.
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=0, must-revalidate
+
+/sets/*.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=0, must-revalidate
+
+/llms.txt
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=0, must-revalidate

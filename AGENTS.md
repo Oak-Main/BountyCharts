@@ -13,3 +13,7 @@
 ### Scope
 - In PRs described as visual, UI or polish work, flag any change to calculation logic, data pipelines or formulas.
 - Leave formatting and lint issues to CI.
+
+## Master AEO Contract Addendum
+- For Answer Engine Optimization (AEO), Agent Experience (AX), WebMCP, and structured-data updates, follow the Oak & Main Master AEO Contract in `.agent/rules/aeo-contract.md`.
+- **Strict precedence:** Existing repository-specific rules in this `AGENTS.md` (secrets and deploy safety, search traffic protections, scope rules, strict "No buy signals" editorial neutrality, and preservation of the 38-claim fact-check ledger and runnable unit-economics model) take strict precedence over any conflicting general guidance.

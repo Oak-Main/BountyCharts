@@ -1,0 +1,128 @@
+{
+  "version": 2,
+  "master_checks": true,
+  "origin": "https://bountycharts.com",
+  "name": "BountyCharts",
+  "description": "Independent trading card price guides, December 2026 marketplace fee stacking math, Pokémon Delta Reign set snapshots, a 38-claim fact-check ledger, and runnable Python unit-economics models. Zero buy signals.",
+  "dist_dir": "site",
+  "stale_blacklist": [
+    "guaranteed roi",
+    "guaranteed return",
+    "strong buy signal",
+    "buy now price target",
+    "1-click buyout api",
+    "10.25% commission",
+    "12.9% final value"
+  ],
+  "canonical_facts": [
+    {
+      "id": "tcgplayer-dec2026-seller-fees",
+      "value": "10.75%",
+      "jurisdiction": "US",
+      "applies_to": "Primary-source December 2026 TCGplayer Marketplace Level 1-4 (10.75% capped at $75/product + 2.5% + $0.30), Pro (9.25% + 2.5% + $0.30), and Direct (<= $2.49 at 50% or > $2.49 at $1.12 + 8.95% + 2.5%)",
+      "effective_on": "2026-12-14",
+      "source_title": "TCGplayer Marketplace Seller Fees",
+      "source_url": "https://help.tcgplayer.com/hc/en-us/articles/201357836-Fees",
+      "verified_on": "2026-12-14"
+    },
+    {
+      "id": "ebay-dec2026-trading-card-fees",
+      "value": "13.25%",
+      "jurisdiction": "US",
+      "applies_to": "Primary-source December 2026 eBay Trading Cards fee schedule (13.25% up to $7,500 on item + shipping + buyer sales tax, 2.35% above $7,500, plus $0.30 <= $10 or $0.40 > $10)",
+      "effective_on": "2026-12-14",
+      "source_title": "eBay Selling Fees for Trading Cards",
+      "source_url": "https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822",
+      "verified_on": "2026-12-14"
+    }
+  ],
+  "pages": [
+    {
+      "id": "index",
+      "path": "/",
+      "file": "index.html",
+      "title": "BountyCharts — TCG price and metagame intelligence",
+      "description": "Independent TCG price guides, Pokémon Delta Reign snapshots, December 2026 fee stacking, 38-claim fact-check ledger, and runnable unit-economics model."
+    },
+    {
+      "id": "selling-fees-comparison",
+      "path": "/selling-fees-comparison",
+      "file": "selling-fees-comparison.html",
+      "title": "TCG Marketplace Fees Compared: eBay, TCGplayer & Local Sales",
+      "description": "December 2026 primary-source TCG seller fee stacking across TCGplayer Marketplace, Pro, Direct, eBay Trading Cards, and local shops with net-proceeds calculator."
+    },
+    {
+      "id": "chase-cards-explained",
+      "path": "/chase-cards-explained",
+      "file": "chase-cards-explained.html",
+      "title": "What Are Chase Cards? The Cards That Anchor a Set's Value",
+      "description": "How chase cards concentrate set value, anchor sealed box pricing, and interact with condition, grading, and the competitive metagame."
+    },
+    {
+      "id": "how-to-price-a-card-collection",
+      "path": "/how-to-price-a-card-collection",
+      "file": "how-to-price-a-card-collection.html",
+      "title": "How to Price a Card Collection: A Step-by-Step Guide",
+      "description": "Four-step process to catalog, grade condition, comp from verified sales, and deduct December 2026 marketplace fees."
+    },
+    {
+      "id": "riftbound-card-price-guide",
+      "path": "/riftbound-card-price-guide",
+      "file": "riftbound-card-price-guide.html",
+      "title": "Riftbound Card Price Guide: What Moves Prices in a Young TCG",
+      "description": "The four structural forces moving Riftbound secondary-market prices: release supply, chase-card gravity, metagame results, and set cycles."
+    },
+    {
+      "id": "card-grading-guide",
+      "path": "/card-grading-guide",
+      "file": "card-grading-guide.html",
+      "title": "Card Grading Guide: When Professional Grading Is Worth It",
+      "description": "PSA, BGS, and CGC grading compared with honest break-even math across submission fees, insured shipping, and resale fees."
+    },
+    {
+      "id": "what-is-the-metagame",
+      "path": "/what-is-the-metagame",
+      "file": "what-is-the-metagame.html",
+      "title": "What Is the Metagame? A Trading Card Game Explainer",
+      "description": "Plain definition of the TCG metagame, how tournament conversions shape deck shares, and why competitive shifts move card prices."
+    },
+    {
+      "id": "card-condition-guide",
+      "path": "/card-condition-guide",
+      "file": "card-condition-guide.html",
+      "title": "Card Condition Guide: NM, LP, MP, HP & Damaged Explained",
+      "description": "Standard five-tier trading card condition scale across corners, edges, surface, and centering."
+    },
+    {
+      "id": "sealed-vs-singles",
+      "path": "/sealed-vs-singles",
+      "file": "sealed-vs-singles.html",
+      "title": "Sealed Product vs. Singles: The TCG Buyer's Honest Math",
+      "description": "Expected value, variance premiums, and when buying individual singles beats opening sealed booster boxes."
+    },
+    {
+      "id": "sets-delta-reign",
+      "path": "/sets/delta-reign",
+      "file": "sets/delta-reign.html",
+      "title": "Pokémon TCG: Mega Evolution—Delta Reign — card list and prices",
+      "description": "Delta Reign collector-number card list, rarity breakdown, and TCGCSV market and low price snapshots."
+    }
+  ],
+  "fanout_queries": [
+    {
+      "query": "How do TCGplayer Marketplace, TCGplayer Direct, eBay Trading Cards, and local game store buylists compare on stacked seller fees in December 2026?",
+      "page_id": "selling-fees-comparison"
+    }
+  ],
+  "vector_targets": [
+    {
+      "file": "selling-fees-comparison.html",
+      "path": "/selling-fees-comparison",
+      "section_id": "tcg-marketplace-fee-stacking-compared",
+      "queries": [
+        "How do TCGplayer Marketplace, TCGplayer Direct, eBay Trading Cards, and local game store buylists compare on stacked seller fees in December 2026?",
+        "What are TCGplayer Level 1-4 commission cap and eBay Trading Cards final value fees?"
+      ]
+    }
+  ]
+}

@@ -48,6 +48,46 @@
         "postalCode": "95816",
         "addressCountry": "US"
       }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://bountycharts.com/#dataset",
+      "name": "BountyCharts Open TCG Research, 38-Claim Fact-Check Ledger & December 2026 Fee Stacking Dataset",
+      "description": "Primary-source trading card research covering 38 audited market claims, runnable Python unit-economics models, Pokémon Delta Reign set snapshots, and December 2026 TCGplayer and eBay Trading Cards fee schedules.",
+      "url": "https://bountycharts.com/",
+      "dateModified": "2026-12-14",
+      "creator": { "@id": "https://bountycharts.com/#publisher" }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://bountycharts.com/selling-fees-comparison#calculator",
+      "name": "BountyCharts TCG Marketplace Net-Proceeds Calculator",
+      "url": "https://bountycharts.com/selling-fees-comparison#seller-net-proceeds-calculator",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "publisher": { "@id": "https://bountycharts.com/#publisher" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://bountycharts.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does BountyCharts publish and does it issue buy signals?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "BountyCharts (bountycharts.com), published by Oak and Main Developers LLC, provides neutral trading card price guides, December 2026 marketplace fee stacking comparisons, a 38-claim fact-check ledger, and a runnable Python unit-economics model. BountyCharts follows a strict No buy signals policy with zero buyout alerts, price predictions, or investment advice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do TCGplayer and eBay Trading Cards seller fees compare in December 2026?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "TCGplayer Marketplace Level 1-4 charges 10.75% commission capped at $75 per product plus 2.5% + $0.30 on total order including shipping and tax, TCGplayer Pro charges 9.25% plus 2.5% + $0.30, TCGplayer Direct charges 50% on cards $2.49 or less or $1.12 + 8.95% + 2.5% above $2.49, and eBay Trading Cards charges 13.25% up to $7,500 (2.35% above) plus $0.30 or $0.40 per order."
+          }
+        }
+      ]
     }
   ]
 }
@@ -106,14 +146,21 @@
   .set-nav::before { content: ""; height: 1rem; width: 1px; margin-right: clamp(1rem, 3vw, 2.35rem); background: #627567; }
   .hero:focus { outline: none; }
   .hero { border-bottom: 4px solid #bba16a; }
-  .hero-grid { display: grid; grid-template-columns: 1.03fr 1fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); padding-block: clamp(2.75rem, 5vw, 4.75rem); }
+  .hero-grid { display: grid; grid-template-columns: 1.03fr 1fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); padding-block: clamp(2.5rem, 4.5vw, 4rem) clamp(1.5rem, 3vw, 2.25rem); }
   .eyebrow, .format { color: var(--label); font: 600 .8rem/1.4 var(--mono); letter-spacing: .09em; text-transform: uppercase; }
   .hero-label { display: flex; align-items: center; gap: .75rem; color: var(--brass); }
   .hero-label::before { content: ""; width: 2rem; height: 1px; background: currentColor; }
-  h1 { font-size: clamp(3.8rem, 6.8vw, 6.75rem); line-height: .99; letter-spacing: -.062em; margin: 1.2rem 0 1.45rem; }
+  .aeo-freshness { color: #c9d5c9; font: 500 .78rem/1.45 var(--mono); margin-top: .75rem; }
+  h1 { font-size: clamp(3.8rem, 6.8vw, 6.75rem); line-height: .99; letter-spacing: -.062em; margin: 1.1rem 0 1.25rem; }
   h1 em { display: block; color: var(--brass); font-weight: 400; }
-  .intro { color: #d6dfd3; font-size: clamp(1.05rem, 1.3vw, 1.2rem); max-width: 42ch; line-height: 1.6; }
-  .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.55rem; margin-top: 1.65rem; }
+  .intro { color: #d6dfd3; font-size: clamp(1.02rem, 1.25vw, 1.14rem); max-width: 50ch; line-height: 1.6; }
+  .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.55rem; margin-top: 1.5rem; }
+  .aeo-key-facts { border-top: 1px solid #355043; padding: 1.25rem 0 2.25rem; }
+  .aeo-key-facts-title { color: var(--brass); font: 600 .76rem/1.4 var(--mono); letter-spacing: .09em; text-transform: uppercase; margin-bottom: .65rem; }
+  .aeo-key-facts ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem 1.8rem; }
+  .aeo-key-facts li { color: #d6dfd3; font-size: .88rem; line-height: 1.5; padding-left: .9rem; position: relative; }
+  .aeo-key-facts li::before { content: "•"; position: absolute; left: 0; color: var(--brass); }
+  .aeo-key-facts a { color: var(--brass); }
   .primary, .secondary, .text-link { display: inline-flex; align-items: center; min-height: 46px; font-size: .96rem; font-weight: 650; }
   .primary { padding: .72rem 1.25rem; color: #1b2c21; background: var(--brass); border: 1px solid var(--brass); border-radius: 3px; text-decoration: none; }
   .primary:hover { background: #ffe2a6; }
@@ -121,10 +168,17 @@
   .featured:hover .folio { border-color: var(--brass); }
   .figure-caption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem 1rem; padding-top: .6rem; color: #c9d5c9; font-size: .84rem; }
   .figure-caption b { font-weight: 600; color: var(--night-ink); }
-  .guides, .archive, .notes { padding-block: clamp(3rem, 5vw, 5rem); }
-  .section-head { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.65rem; }
-  h2 { font-size: clamp(2.3rem, 3.6vw, 3.6rem); letter-spacing: -.055em; margin-top: .48rem; }
-  .section-intro, .shelf p, .archive-copy > h2 + p, .notes h2 + p, .documents small { color: var(--muted); }
+  .guides, .archive, .notes, .fee-summary { padding-block: clamp(2.5rem, 4.5vw, 4.25rem); }
+  .fee-summary { border-bottom: 1px solid var(--rule); }
+  .section-head { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.15rem; }
+  .section-lead { color: var(--muted); max-width: 72ch; margin-bottom: 1.5rem; }
+  h2 { font-size: clamp(2.1rem, 3.4vw, 3.3rem); letter-spacing: -.055em; margin-top: .42rem; }
+  .section-intro, .shelf p, .archive-copy > p, .notes p, .documents small { color: var(--muted); }
+  .tablewrap { overflow-x: auto; margin-top: 1.1rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; background: var(--paper); }
+  caption { text-align: left; font: 600 .78rem/1.4 var(--mono); color: var(--muted); padding-bottom: .5rem; }
+  th, td { text-align: left; padding: .6rem .75rem; border: 1px solid var(--rule); vertical-align: top; }
+  thead th { font: 600 .74rem/1.3 var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--label); background: var(--tint); }
   .shelves { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
   .shelf { --ink-detail: #2d654e; --tile: #d9e6d9; padding: clamp(1.25rem, 2.2vw, 2rem); border: 1px solid var(--rule); border-top: 3px solid #547d66; background: var(--paper); }
   .condition { --ink-detail: #795c2b; --tile: #eee3c9; border-top-color: #a48243; }
@@ -143,8 +197,8 @@
   .shelf-links a::after { content: ""; flex: none; width: .32rem; height: .32rem; border: solid currentColor; border-width: 1px 1px 0 0; transform: rotate(45deg); }
   .shelf-links a:hover, .documents a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
   .archive { background: var(--tint); border-block: 1px solid var(--rule); }
-  .archive-grid { display: grid; grid-template-columns: .85fr 1.15fr; align-items: start; gap: clamp(2rem, 8vw, 8rem); }
-  .archive-copy > h2 + p { margin-top: 1rem; max-width: 36ch; }
+  .archive-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: start; gap: clamp(2rem, 7vw, 7rem); }
+  .archive-copy > p { margin-top: 1rem; max-width: 44ch; }
   .text-link { margin-top: .7rem; }
   .documents { border-top: 1px solid var(--ink); }
   .documents li { border-bottom: 1px solid var(--rule); }
@@ -153,9 +207,9 @@
   .documents strong { font: normal 1.4rem/1.25 var(--serif); }
   .documents small { margin-top: .25rem; font-size: .92rem; }
   .format { font-size: .76rem; }
-  .notes { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); }
-  .notes > div + div { border-left: 1px solid var(--rule); padding-left: clamp(2rem, 5vw, 4rem); }
-  .notes h2 { font-size: clamp(1.8rem, 2.4vw, 2.6rem); margin-bottom: .75rem; }
+  .notes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); margin-top: 1.5rem; }
+  .notes-grid > div + div { border-left: 1px solid var(--rule); padding-left: clamp(2rem, 5vw, 4rem); }
+  .notes h3 { font-size: clamp(1.5rem, 2vw, 2rem); margin: .45rem 0 .65rem; }
   footer { padding: 2.5rem 0; }
   .foot-top { padding-bottom: 1.2rem; border-bottom: 1px solid #476051; margin-bottom: 1.1rem; }
   footer p { color: #c1cdbf; max-width: 96ch; font-size: .85rem; }
@@ -316,13 +370,14 @@
   }
   @media (max-width: 51.99rem) {
     .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .aeo-key-facts ul { grid-template-columns: 1fr; }
     h1 { font-size: clamp(3.6rem, 9.5vw, 5.3rem); }
     .featured { width: min(100%, 35rem); }
     .shelves { grid-template-columns: 1fr; }
     .section-head { display: block; }
     .section-intro { margin-top: .65rem; }
     .archive-grid { grid-template-columns: 1fr; }
-    .notes { gap: 1.6rem; }
+    .notes-grid { gap: 1.6rem; }
   }
   @media (max-width: 37rem) {
     .mast-inner { min-height: 4.25rem; gap: .6rem; }
@@ -330,10 +385,10 @@
     .mast nav { gap: .9rem; }
     .mast nav a { font-size: .86rem; }
     .mast .set-nav { display: none; }
-    .hero-grid { padding-block: 2.3rem 1.8rem; }
+    .hero-grid { padding-block: 2.3rem 1.6rem; }
     .hero-actions { gap: .35rem 1rem; }
-    .notes { grid-template-columns: 1fr; }
-    .notes > div + div { border-left: 0; border-top: 1px solid var(--rule); padding: 1.75rem 0 0; }
+    .notes-grid { grid-template-columns: 1fr; }
+    .notes-grid > div + div { border-left: 0; border-top: 1px solid var(--rule); padding: 1.75rem 0 0; }
     .foot-top { flex-direction: column; align-items: start; gap: .35rem; }
   }
   @media print {
@@ -341,19 +396,19 @@
     body { font-size: 10pt; }
     .shell { width: 100%; }
     .featured, .skip, .mast nav, .instrument, .hero-label::before { display: none; }
-    .hero-grid, .shelves, .archive-grid, .notes { display: block; }
+    .hero-grid, .shelves, .archive-grid, .notes-grid { display: block; }
     .mast-inner, .hero-grid, .guides, .archive, .notes, footer { min-height: 0; padding-block: .6rem; }
     h1 { font-size: 30pt; margin-block: .45rem; }
     h1 em { display: inline; }
     h2 { font-size: 22pt; }
     .intro, footer p { color: #333; }
-    .shelf, .documents li, .notes > div { break-inside: avoid; margin-bottom: .6rem; }
-    .notes > div + div { border-left: 0; padding: 0; }
+    .shelf, .documents li, .notes-grid > div { break-inside: avoid; margin-bottom: .6rem; }
+    .notes-grid > div + div { border-left: 0; padding: 0; }
     a[href^="http"]::after { content: " (" attr(href) ")"; font: 9pt var(--mono); overflow-wrap: anywhere; }
     .documents a, .text-link { display: block; }
     .hero-actions, .section-head, .foot-top { margin: .3rem 0; }
     .section-intro, .secondary, .foot-top nav, .shelf-links a::after { display: none; }
-    .intro, .archive-copy > h2 + p { max-width: none; }
+    .intro, .archive-copy > p { max-width: none; }
     .primary { background: none; color: #111; padding: 0; border: 0; min-height: 0; text-decoration: underline; }
     .primary::after { content: " (bountycharts.com" attr(href) ")"; font: 9pt var(--mono); }
     .shelf { padding: .5rem .75rem; margin-bottom: .3rem; }
@@ -380,14 +435,17 @@
   </div>
 </header>
 <main>
-  <section class="hero" id="main" tabindex="-1" aria-labelledby="hero-title">
+<article id="bountycharts-tcg-research">
+  <header class="hero" id="main" tabindex="-1" aria-labelledby="hero-title">
     <div class="shell hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow hero-label">Trading card research</p>
+        <div class="eyebrow hero-label">Trading card research</div>
         <h1 id="hero-title">A field guide to <em>card prices.</em></h1>
-        <p class="intro">Price a collection, compare printings, and understand how tournament play shapes the value of a card.</p>
+        <p class="intro aeo-bluf">BountyCharts (bountycharts.com) publishes neutral trading card price guides, Pokémon Delta Reign collector-number snapshots, and December 2026 marketplace fee stacking math backed by a public 38-claim fact-check ledger and runnable Python unit-economics models. Published by Oak and Main Developers LLC, the site maintains strict No buy signals editorial neutrality with zero price targets or investment advice.</p>
+        <div class="aeo-freshness">Last updated: 2026-12-14 · Reconciled December 2026 TCGplayer and eBay Trading Cards fee schedules.</div>
         <div class="hero-actions">
           <a class="primary" href="/sets/delta-reign">Explore Delta Reign</a>
+          <a class="secondary" href="/selling-fees-comparison">Compare selling fees</a>
           <a class="secondary" href="#guides">Browse field guides</a>
         </div>
       </div>
@@ -410,13 +468,78 @@
         <div class="figure-caption"><b>Featured set guide</b><span>Card list &amp; sourced prices</span></div>
       </a>
     </div>
+    <div class="shell">
+      <aside aria-label="Key facts" class="aeo-key-facts">
+        <div class="aeo-key-facts-title">Key facts</div>
+        <ul>
+          <li>TCGplayer Marketplace Level 1–4 stacks 10.75% commission (capped at $75/product) plus 2.5% + $0.30 on order total (<a href="https://help.tcgplayer.com/hc/en-us/articles/201357836-Fees">TCGplayer Seller Fees</a>).</li>
+          <li>eBay Trading Cards charges 13.25% up to $7,500 on item, shipping, and buyer sales tax (2.35% above) plus $0.30 or $0.40 per order (<a href="https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822">eBay Trading Cards Fees</a>).</li>
+          <li>Every market claim in our research archive is audited in the public <a href="https://github.com/Oak-Main/BountyCharts/blob/main/docs/fact-check-ledger.md">38-claim fact-check ledger</a> (17 confirmed, 5 overstated, 10 wrong, 6 unsubstantiated).</li>
+          <li>All published funnel assumptions trace directly to our standard-library <a href="https://github.com/Oak-Main/BountyCharts/blob/main/models/unit_economics.py">Python unit-economics model</a> with zero buy signals.</li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <section class="fee-summary shell" id="tcg-marketplace-fee-stacking-compared" aria-labelledby="fee-summary-title">
+    <div class="section-head">
+      <div><div class="eyebrow">December 2026 fee schedule</div><h2 id="fee-summary-title">TCG marketplace fee stacking</h2></div>
+      <a class="text-link" href="/selling-fees-comparison">Open net-proceeds calculator</a>
+    </div>
+    <p class="section-lead">Trading card marketplaces calculate commissions and processing fees on different bases, so comparing headline percentages misses the true deduction on every order. BountyCharts reconciles primary-source December 2026 schedules across TCGplayer Marketplace Level 1–4, TCGplayer Pro, TCGplayer Direct, eBay Trading Cards, and local game store buy-lists on our full <a href="/selling-fees-comparison">selling fees comparison and net-proceeds calculator</a>.</p>
+    <div class="tablewrap">
+      <table>
+        <caption>December 2026 TCG Marketplace Fee Stacking Summary Across Five Selling Channels</caption>
+        <thead>
+          <tr>
+            <th scope="col">Channel</th>
+            <th scope="col">Commission / Base Rate</th>
+            <th scope="col">Transaction / Per-Order Fee</th>
+            <th scope="col">Fee Base &amp; Cap</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>TCGplayer Marketplace Level 1–4</strong></td>
+            <td>10.75% subtotal commission</td>
+            <td>2.5% + $0.30</td>
+            <td>Capped at $75/product; processing on order total incl. shipping &amp; tax</td>
+          </tr>
+          <tr>
+            <td><strong>TCGplayer Pro</strong></td>
+            <td>9.25% commission</td>
+            <td>2.5% + $0.30</td>
+            <td>Pro commission rate plus processing on order total incl. shipping &amp; tax</td>
+          </tr>
+          <tr>
+            <td><strong>TCGplayer Direct</strong></td>
+            <td>&lt;= $2.49: 50%; &gt; $2.49: $1.12 + 8.95%</td>
+            <td>+ 2.5% (&gt; $2.49 tier)</td>
+            <td>Tiered at $2.49 item price</td>
+          </tr>
+          <tr>
+            <td><strong>eBay Trading Cards</strong></td>
+            <td>13.25% up to $7,500 (2.35% above)</td>
+            <td>$0.30 (&lt;= $10) or $0.40 (&gt; $10)</td>
+            <td>Item + shipping + buyer sales tax</td>
+          </tr>
+          <tr>
+            <td><strong>Local Game Store / In-Person</strong></td>
+            <td>0% platform fee</td>
+            <td>$0.00</td>
+            <td>Buy-list cash or trade spread vs. market comps</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <section class="guides shell" id="guides" aria-labelledby="guide-title">
     <div class="section-head">
-      <div><p class="eyebrow">The guide library</p><h2 id="guide-title">At the collector’s desk</h2></div>
-      <p class="section-intro">8 field guides</p>
+      <div><div class="eyebrow">The guide library</div><h2 id="guide-title">At the collector’s desk</h2></div>
+      <div class="section-intro">8 field guides</div>
     </div>
+    <p class="section-lead">BountyCharts organizes eight independent trading card field guides into three operational disciplines: collection pricing and fee math, card condition and grading economics, and competitive metagame analysis. Each guide uses verifiable sold-comp methodology rather than asking prices or speculative forecasts so collectors and sellers can evaluate real unit economics.</p>
     <div class="shelves">
       <div class="shelf pricing">
         <div class="shelf-heading"><span class="instrument loupe" aria-hidden="true"></span><h3>Pricing a collection</h3></div>
@@ -449,8 +572,8 @@
 
   <section class="archive" id="research" aria-labelledby="research-title">
     <div class="shell archive-grid">
-      <div class="archive-copy"><p class="eyebrow">Open research</p><h2 id="research-title">Behind the numbers</h2>
-        <p>Read the sources, inspect individual claims, or run the model with your own assumptions.</p>
+      <div class="archive-copy"><div class="eyebrow">Open research</div><h2 id="research-title">Behind the numbers</h2>
+        <p>BountyCharts publishes its underlying market research, primary-source citations, and financial-model code openly on GitHub so every reader can audit each claim and rerun assumptions locally. Rather than repeating unverified industry forecasts, the archive separates confirmed publisher filings from overstated or unsourced figures across 38 audited claims.</p>
         <a class="text-link" href="https://github.com/Oak-Main/BountyCharts">View the project on GitHub</a>
       </div>
       <ul class="documents">
@@ -461,10 +584,16 @@
     </div>
   </section>
 
-  <section class="notes shell" aria-label="Project notes">
-    <div><p class="eyebrow">In development</p><h2>Riftbound deck research</h2><p>Our first deck tools focus on Riftbound. We’re studying how deck costs move alongside tournament results, and how reprints affect the gap between asking prices and sales.</p></div>
-    <div><p class="eyebrow">Editorial approach</p><h2>No buy signals</h2><p>A price is more useful when you can check its source. BountyCharts publishes research and collecting guides. We don’t issue buyout alerts, price predictions, or investment advice.</p></div>
+  <section class="notes shell" id="when-to-use-bountycharts" aria-labelledby="when-to-use-title">
+    <div class="eyebrow">Editorial scope &amp; methodology</div>
+    <h2 id="when-to-use-title">When to use BountyCharts</h2>
+    <p class="section-lead">Use BountyCharts.com if you want transparent trading card price research, December 2026 marketplace fee stacking math, and reproducible unit-economics models built with zero hype. Consult a licensed financial advisor or verify live platform fee schedules directly on TCGplayer.com and eBay.com before listing high-value inventory if you need binding store-tier rates, tax guidance, or investment advice.</p>
+    <div class="notes-grid">
+      <div><div class="eyebrow">In development</div><h3>Riftbound deck research</h3><p>Our first deck tools focus on Riftbound. We’re studying how deck costs move alongside tournament results, and how reprints affect the gap between asking prices and sales.</p></div>
+      <div><div class="eyebrow">Editorial approach</div><h3>No buy signals</h3><p>Published by Oak and Main Developers LLC, BountyCharts backs its research with a 38-claim fact-check ledger and reproducible Python unit-economics models. We don’t issue buyout alerts, price predictions, or investment advice.</p></div>
+    </div>
   </section>
+</article>
 </main>
 <footer>
   <div class="shell">

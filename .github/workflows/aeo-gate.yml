@@ -1,0 +1,88 @@
+name: AEO Gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aeo-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  aeo-gate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install AEO gate dependencies
+        run: python3 -m pip install --no-cache-dir beautifulsoup4 httpx
+
+      - name: Verify committed set pages match data
+        run: python3 -m unittest tests.test_build_sets.TheCommittedPageMatchesTheDataFile -v
+
+      - name: Render set pages
+        run: python3 scripts/build_sets.py
+
+      - name: Run existing site validation gates
+        run: |
+          set -euo pipefail
+          python3 scripts/validate_site.py
+          python3 scripts/check_links.py
+          python3 scripts/check_sitemap.py
+          python3 scripts/check_pages.py
+          python3 scripts/legal_pages.py --check
+
+      - name: Run repository unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Smoke-test unit-economics model
+        run: |
+          set -euo pipefail
+          python3 models/unit_economics.py > /tmp/baseline.txt
+          grep -q 'Affiliate' /tmp/baseline.txt
+          grep -q 'Subscriber LTV' /tmp/baseline.txt
+
+      - name: Compile AX Markdown mirrors and llms.txt
+        run: python3 scripts/compile_md_mirrors.py --config aeo.config.json --dist-dir site
+
+      - name: Run Master AEO Build Linter
+        run: python3 scripts/aeo_build_linter.py --config aeo.config.json --dist-dir site
+
+      - name: Verify llms.txt budget and zero UTM parameters
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, json
+          llms = pathlib.Path("site/llms.txt")
+          data = llms.read_bytes()
+          assert len(data) < 4096, f"llms.txt too large: {len(data)} bytes"
+          text = data.decode("utf-8")
+          assert not re.search(r"[?&]utm_[a-z0-9_]+=", text, re.I), "UTM param found in llms.txt"
+          kv = json.loads(pathlib.Path("site/_aeo_kv/kv_upload.json").read_text(encoding="utf-8"))
+          assert isinstance(kv, list) and len(kv) > 0, "kv_upload.json must be non-empty"
+          print(f"OK: llms.txt={len(data)} bytes, kv_upload.json entries={len(kv)}")
+          PY
+
+      - name: Run AEO Cosine Similarity Gate (if GEMINI_API_KEY configured)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 scripts/aeo_cosine_gate.py --config aeo.config.json --dist-dir site
+
+      - name: Upload kv_upload.json artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bountycharts-aeo-kv-upload
+          path: site/_aeo_kv/kv_upload.json
+          if-no-files-found: error
+          retention-days: 14

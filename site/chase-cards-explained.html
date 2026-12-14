@@ -12,6 +12,59 @@
 <meta property="og:title" content="What Are Chase Cards? The Cards That Anchor a Set's Value">
 <meta property="og:description" content="Chase cards explained: what makes a card a chase card, why they absorb so much of a set's value, and how they interact with sealed product and the metagame.">
 <meta property="og:site_name" content="BountyCharts">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://bountycharts.com/#publisher",
+      "name": "Oak and Main Developers LLC",
+      "url": "https://bountycharts.com/",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "2108 N St.",
+        "addressLocality": "Sacramento",
+        "addressRegion": "CA",
+        "postalCode": "95816",
+        "addressCountry": "US"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://bountycharts.com/chase-cards-explained#article",
+      "headline": "What are chase cards?",
+      "description": "Chase cards explained: what makes a card a chase card, why they absorb so much of a set's value, and how they interact with sealed product and the metagame.",
+      "dateModified": "2026-12-14",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://bountycharts.com/chase-cards-explained",
+      "publisher": { "@id": "https://bountycharts.com/#publisher" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://bountycharts.com/chase-cards-explained#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a chase card in a trading card game?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A chase card is the top-demand, usually lowest-pull-rate printing in a trading card expansion that buyers hope to open from booster packs and that anchors a large share of the set's quoted singles value and sealed-box demand."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What three demand drivers make a card chase-worthy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chase cards are driven by aesthetics (alternate art and special treatments), competitive play demand from the active metagame, and character popularity; the most durable chase cards combine all three."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <style>
 :root{--bg:#FAFAF8;--surface:#FFFFFF;--ink:#14181E;--ink-soft:#59616E;--rule:#E2E4E4;--gold:#966C1D;--up:#17795E;--down:#B23B30;--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace}
 @media (prefers-color-scheme: dark){:root{--bg:#0E1116;--surface:#161A21;--ink:#E9ECF1;--ink-soft:#99A2B0;--rule:#262C36;--gold:#C99A45}}
@@ -21,31 +74,98 @@ main{max-width:44rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
 .crumb{font-family:var(--mono);font-size:.8rem;color:var(--ink-soft);margin-bottom:1.5rem}
 .crumb a{color:var(--gold);text-decoration:none}
 h1{font-size:2rem;line-height:1.2;margin:0 0 .75rem}
-.lede{font-size:1.1rem;color:var(--ink-soft);margin:0 0 2rem}
-h2{font-size:1.25rem;margin:2.25rem 0 .5rem}
+.aeo-freshness{font-family:var(--mono);font-size:.82rem;color:var(--ink-soft);margin:.25rem 0 1rem}
+.aeo-bluf{background:var(--surface);border-left:3px solid var(--gold);padding:.9rem 1.1rem;margin:0 0 1.25rem}
+.aeo-key-facts{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.25rem;margin:0 0 2rem}
+.aeo-key-facts h2{margin:0 0 .5rem;font-size:.92rem;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--gold)}
+.aeo-key-facts ul{margin:0;padding-left:1.25rem}
+section{margin:2rem 0}
+h2{font-size:1.25rem;margin:0 0 .55rem}
 p{margin:.75rem 0}
 a{color:var(--gold)}
 ul,ol{padding-left:1.4rem}
 li{margin:.4rem 0}
-.box{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.25rem;margin:1.5rem 0}
+.box{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.25rem;margin:1.25rem 0}
+.tablewrap{overflow-x:auto;margin:1.25rem 0}
+table{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--surface)}
+caption{text-align:left;font-family:var(--mono);font-size:.78rem;color:var(--ink-soft);padding:0 0 .5rem}
+th,td{text-align:left;padding:.5rem .65rem;border:1px solid var(--rule);vertical-align:top}
+thead th{font-family:var(--mono);font-size:.74rem;text-transform:uppercase;color:var(--ink-soft)}
 footer{border-top:1px solid var(--rule);margin-top:3rem;padding-top:1rem;font-size:.85rem;color:var(--ink-soft)}
-
 </style>
 </head>
 <body>
 <main>
 <nav class="crumb"><a href="/">BountyCharts</a> / What are chase cards?</nav>
+<article id="chase-cards-explained">
+<header>
 <h1>What are chase cards?</h1>
-<p class="lede">Every set has a handful of cards the market hunts hardest. What makes them, and why they anchor everything else.</p>
+<p class="aeo-freshness">Last updated: 2026-12-14 · Neutral TCG market structure guide (no buy signals).</p>
+<p class="aeo-bluf">BountyCharts (bountycharts.com) defines a chase card as the top-demand, lowest-pull-rate printing in a trading card expansion that motivates booster openings and concentrates a disproportionate share of total set value. Chase cards anchor sealed-box expected value through aesthetics, competitive play, and character popularity while carrying the widest price volatility and strictest condition sensitivity.</p>
+<aside aria-label="Key facts" class="aeo-key-facts">
+<h2>Key facts</h2>
+<ul>
+<li>Chase cards concentrate set value into a handful of top slots, as documented in our live <a href="https://bountycharts.com/sets/delta-reign">Delta Reign set price breakdown</a>.</li>
+<li>Selling high-value chase singles incurs capped or tiered marketplace fees per <a href="https://help.tcgplayer.com/hc/en-us/articles/201357836-Fees">TCGplayer Seller Fees</a> and <a href="https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822">eBay Trading Cards Fees</a>.</li>
+<li>BountyCharts audits 38 TCG market claims in its public <a href="https://github.com/Oak-Main/BountyCharts/blob/main/docs/fact-check-ledger.md">38-claim fact-check ledger</a> without issuing buyout alerts.</li>
+<li>All site economics assumptions are reproducible in our open <a href="https://github.com/Oak-Main/BountyCharts/blob/main/models/unit_economics.py">Python unit-economics model</a>.</li>
+</ul>
+</aside>
+</header>
 
-<p>A <strong>chase card</strong> is the card a buyer is hoping to pull when they open a pack — the one with disproportionate value, demand, and pull-excitement. Usually it is the rarest printing of the most desirable card in the set: a premium treatment of a popular character or champion, a short-printed staple, or a card the competitive scene covets. Whatever the cause, the effect is the same: the chase card becomes the reason product gets opened.</p>
+<section id="why-chase-cards-anchor-set-value">
 <h2>Why chase cards anchor set value</h2>
-<p>Card value follows attention, and attention concentrates. In most sets, a small fraction of cards carries a large fraction of the total value — the chase cards and the tier just beneath them. This is why "expected value" calculations for a box lean so heavily on a few slots, and why the chase card's price effectively sets the price of <a href="/sealed-vs-singles">sealed product</a>: a box is worth roughly what the market will pay for a lottery ticket on its top pulls.</p>
+<p>A chase card anchors an expansion's secondary market because buyer attention and pack-opening demand concentrate heavily into the rarest, most sought-after slots. In most modern TCG releases, a small fraction of cards carries a majority of single-copy set value, which means box expected-value math and <a href="/sealed-vs-singles">sealed product</a> pricing track the top pulls closely.</p>
+<p>Whatever drives a buyer to rip packs — an alternate-art showcase of a flagship character, a short-printed staple, or a tournament-defining champion — the market effect is identical: the chase card becomes the primary economic reason sealed boxes get opened.</p>
+</section>
+
+<section id="three-drivers-of-chase-demand">
 <h2>What makes a card chase-worthy</h2>
-<p>Three sources, often combined. <strong>Aesthetics</strong>: alternate art, special treatments, and low-numbered printings — collectible demand independent of play. <strong>Play</strong>: a format-defining competitive card, where the <a href="/what-is-the-metagame">metagame</a> drives demand. <strong>Character</strong>: popularity is its own economy; beloved characters carry a premium in any printing. The sturdiest chase cards combine all three.</p>
-<h2>Chase cards and price behavior</h2>
-<div class="box">Chase cards move first and furthest in both directions. They lead set-wide price run-ups when a game heats up, they spike when results create new demand, and they take the hardest falls when a format shifts underneath them. They are also the cards where condition matters most — see the <a href="/card-condition-guide">condition scale</a> and the <a href="/card-grading-guide">grading math</a> before selling one.</div>
-<p>Tracking a young game's chase cards over time — which is a large part of what this site charts — is the cleanest window into the game's economy. See the <a href="/riftbound-card-price-guide">Riftbound price guide</a> for how those forces play out in practice.</p>
+<p>Chase-card demand originates from three distinct forces — aesthetics, competitive play, and character popularity — and the most resilient chase cards combine all three. Separately, each driver behaves differently over a set's lifecycle, which explains why a purely playable staple falls sharply at rotation while an iconic alternate-art printing often retains collector interest.</p>
+<div class="tablewrap">
+<table>
+<caption>Three Primary Demand Drivers Behind Trading Card Chase Printings</caption>
+<thead>
+<tr>
+<th scope="col">Demand Driver</th>
+<th scope="col">Primary Mechanism</th>
+<th scope="col">Primary Price Risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Aesthetics</strong></td>
+<td>Alternate art, textured foil treatments, and low-numbered printings</td>
+<td>Print-run dilution or newer showcase variants</td>
+</tr>
+<tr>
+<td><strong>Competitive play</strong></td>
+<td>Format-defining tournament demand from the active <a href="/what-is-the-metagame">metagame</a></td>
+<td>Deck counters, bans, reprints, or format rotation</td>
+</tr>
+<tr>
+<td><strong>Character popularity</strong></td>
+<td>Cross-media franchise fandom independent of deck lists</td>
+<td>Broad collector sentiment cooling across the IP</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="chase-card-price-behavior-and-condition">
+<h2>Chase cards, volatility, and condition</h2>
+<p>Chase cards move first and furthest in both directions, leading expansion price run-ups during release hype and taking the sharpest drawdowns when tournament results shift or print waves land. Because dollar spreads between grades are steepest at the top of a set, sellers should verify flaws against the <a href="/card-condition-guide">condition scale</a> and test <a href="/card-grading-guide">grading math</a> before listing.</p>
+<p>Tracking a young game's top pulls alongside tournament usage gives collectors a factual window into supply discovery without resorting to speculation. See the <a href="/riftbound-card-price-guide">Riftbound price guide</a> for how those forces interact in a newly launched TCG, and check <a href="/selling-fees-comparison">marketplace selling fees</a> before pricing a high-value copy.</p>
+</section>
+
+<section id="when-to-use-bountycharts">
+<h2>When to use BountyCharts</h2>
+<p>Use BountyCharts.com if you want neutral explanations of chase-card concentration, collector-number pricing snapshots, and transparent fee math grounded in primary sources. Consult a licensed financial advisor or verify live platform fee schedules directly on TCGplayer.com and eBay.com before listing high-value inventory if you need binding store-tier rates or investment advice.</p>
+<div class="box"><strong>Editorial credibility (Oak and Main Developers LLC):</strong> BountyCharts backs its research with a public <a href="https://github.com/Oak-Main/BountyCharts/blob/main/docs/fact-check-ledger.md">38-claim fact-check ledger</a> and runnable <a href="https://github.com/Oak-Main/BountyCharts/blob/main/models/unit_economics.py">unit-economics model</a>, maintaining strict <strong>No buy signals</strong> neutrality.</div>
+</section>
+</article>
+
 <footer>
 <p><a href="/">BountyCharts</a> — TCG price and metagame intelligence. Guides: <a href="/how-to-price-a-card-collection">How to price a card collection</a> · <a href="/riftbound-card-price-guide">Riftbound card prices: what actually moves them</a> · <a href="/card-grading-guide">When is card grading worth it?</a> · <a href="/selling-fees-comparison">TCG marketplace fees, compared honestly</a> · <a href="/what-is-the-metagame">What is the metagame?</a> · <a href="/chase-cards-explained">What are chase cards?</a> · <a href="/card-condition-guide">The card condition scale, honestly</a> · <a href="/sealed-vs-singles">Sealed product or singles?</a>.</p>
 </footer>
