@@ -8,3 +8,6 @@ __pycache__/
 .venv/
 venv/
 .DS_Store
+
+# Generated AEO KV bulk upload staging directory (rebuilt by compile_md_mirrors.py and uploaded in CI)
+site/_aeo_kv/

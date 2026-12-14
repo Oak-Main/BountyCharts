@@ -25,7 +25,13 @@
   "name": {{json page_title}},
   "url": {{json canonical_url}},
   "description": {{json seo_description}},
+  "dateModified": "2026-12-14",
   "inLanguage": "en",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Oak and Main Developers LLC",
+    "url": "https://bountycharts.com/"
+  },
   "isPartOf": {
     "@type": "WebSite",
     "name": "BountyCharts",
@@ -39,6 +45,21 @@
     "brand": { "@type": "Brand", "name": "Pokémon" }
   },
   "mainEntity": { "@type": "ItemList", "numberOfItems": {{json set_size}} }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": {{json page_title}},
+  "url": {{json canonical_url}},
+  "description": {{json seo_description}},
+  "dateModified": "2026-12-14",
+  "creator": {
+    "@type": "Organization",
+    "name": "Oak and Main Developers LLC",
+    "url": "https://bountycharts.com/"
+  }
 }
 </script>
 <style>
@@ -83,6 +104,7 @@
     gap: 3rem;
   }
   main { display: flex; flex-direction: column; gap: 3rem; }
+  article { display: flex; flex-direction: column; gap: 2.5rem; }
 
   .brand {
     display: flex;
@@ -93,6 +115,7 @@
     letter-spacing: 0.02em;
     font-weight: 700;
   }
+  .brand a { color: inherit; text-decoration: none; }
   .brand .mark { color: var(--gold); }
   .brand .tag {
     font-weight: 400;
@@ -111,12 +134,40 @@
     font-weight: 700;
     text-wrap: balance;
   }
+  .aeo-freshness {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--ink-faint);
+  }
   .lede {
     margin: 0;
     font-size: clamp(1.02rem, 2.2vw, 1.15rem);
     color: var(--ink-soft);
     max-width: 58ch;
   }
+  .aeo-bluf {
+    margin: 0;
+    background: var(--surface);
+    border-left: 3px solid var(--gold);
+    padding: 0.85rem 1.05rem;
+    color: var(--ink);
+    max-width: 64ch;
+  }
+  .aeo-key-facts {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 1rem 1.2rem;
+  }
+  .aeo-key-facts ul {
+    margin: 0.5rem 0 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .aeo-key-facts li { color: var(--ink-soft); font-size: 0.92rem; }
   .verdict {
     margin: 0;
     color: var(--ink);
@@ -264,20 +315,33 @@
 <div class="wrap">
 
   <header class="brand">
-    <span class="mark">◈ BountyCharts</span>
+    <a href="/"><span class="mark">◈ BountyCharts</span></a>
     <span class="tag">TCG price × meta</span>
   </header>
 
   <main>
+  <article id="set-{{ slug }}">
 
-  <div class="hero">
+  <header class="hero">
     <h1>{{ set.name }}</h1>
+    <p class="aeo-freshness">Last updated: 2026-12-14 · TCGCSV snapshot {{ prices_as_of_display }} · Neutral price research (no buy signals).</p>
     <p class="lede">{{ seo_description }}</p>
-    {{#if set.collector_note}}<p>{{ set.collector_note }}</p>{{/if}}
-  </div>
+    <p class="aeo-bluf">BountyCharts (bountycharts.com) tracks {{ set.name }} ({{ set.set_code }}) using {{ price_source_label }} snapshots across {{ cards_listed }} listed cards and sealed products. Published by Oak and Main Developers LLC alongside our 38-claim fact-check ledger and runnable Python unit-economics model, this page reports collector-number market and low quotes with strict No buy signals neutrality.</p>
+    <aside aria-label="Key facts" class="aeo-key-facts">
+      <h2>Key facts</h2>
+      <ul>
+        <li>Price snapshots pull from <a href="https://tcgcsv.com/">TCGCSV</a> group {{ tcgcsv_group_id }} so market and low quotes stay reproducible against public feed files.</li>
+        <li>Sellers realizing quoted prices pay December 2026 stacked commissions documented in <a href="https://help.tcgplayer.com/hc/en-us/articles/201357836-Fees">TCGplayer Seller Fees</a> and <a href="https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822">eBay Trading Cards Fees</a>.</li>
+        <li>BountyCharts audits 38 TCG market claims in its open <a href="https://github.com/Oak-Main/BountyCharts/blob/main/docs/fact-check-ledger.md">38-claim fact-check ledger</a> with zero buyout calls or price targets.</li>
+        <li>Reproducible site unit-economics assumptions live in <a href="https://github.com/Oak-Main/BountyCharts/blob/main/models/unit_economics.py">models/unit_economics.py</a>.</li>
+      </ul>
+    </aside>
+  </header>
 
-  <section>
+  <section id="set-overview">
     <h2>Set</h2>
+    <p>{{ set.name }} carries TCGplayer set code {{ set.set_code }} with an official release date of {{ set.release_date }} and {{ cards_listed }} listed singles tracked in this snapshot. Match the exact collector number and foil printing on your copy before comparing quotes, and pair raw prices with our <a href="/selling-fees-comparison">December 2026 selling fees comparison</a> before listing.</p>
+    {{#if set.collector_note}}<p>{{ set.collector_note }}</p>{{/if}}
     <dl class="facts">
       <div>
         <dt>TCGplayer set code</dt>
@@ -310,16 +374,15 @@
   </section>
 
   {{#if prices_pending}}
-  <section>
+  <section id="prices-status">
     <h2>Prices</h2>
-    <p class="banner">{{ prices_pending_note }}</p>
+    <p class="banner">{{ prices_pending_note }} BountyCharts displays explicit pending states rather than placeholder zeros so collectors can verify when live market averages begin populating from the upstream TCGCSV feed without guessing.</p>
   </section>
   {{/if}}
 
-  <section>
+  <section id="price-verdict">
     <h2>Price verdict</h2>
-    <p>TCGplayer reports a market price for {{ cards_priced }} of {{ cards_listed }} numbered cards in this snapshot. Market reflects recent sales of the printing shown. Low is the lowest listed asking price. Each field is labeled separately when its value is unavailable.</p>
-    <p>These source-reported USD snapshot values are not guaranteed transaction prices. Release-day prices can move quickly; condition, seller and timing affect what a buyer actually pays.</p>
+    <p>TCGplayer reports a market price for {{ cards_priced }} of {{ cards_listed }} numbered cards in this snapshot, where Market reflects recent completed sales of the printing shown and Low reflects the lowest listed asking price. Each field is labeled separately when unavailable because source-reported USD snapshot values are not guaranteed transaction prices.</p>
 {{#if verdict_ready}}
     <p class="verdict">{{ verdict_lead }} The ten highest market prices account for {{ verdict_top10_share }}% of the total for one copy of each priced single, led by {{ verdict_top_name }} {{ verdict_top_number }} ({{ verdict_top_rarity }}) at {{ verdict_top_price }}. Of the {{ verdict_priced_count }} quoted singles, {{ verdict_under_dollar_phrase }}.{{ verdict_listing_only }}</p>
     <p>When comparing two copies, match the collector number and finish first. For sealed products, check whether the listing covers one box or a case before comparing prices.</p>
@@ -329,7 +392,25 @@
 {{/unless}}
   </section>
 
-  <section>
+  <section id="when-to-use-bountycharts">
+    <h2>When to use BountyCharts</h2>
+    <p>Use BountyCharts.com if you want reproducible collector-number set snapshots, neutral chase-card concentration stats, and December 2026 marketplace fee stacking math grounded in primary sources. Consult a licensed financial advisor or verify live platform fee schedules directly on TCGplayer.com and eBay.com before listing high-value inventory if you need real-time checkout quotes or investment advice.</p>
+    <p>Published by Oak and Main Developers LLC, BountyCharts pairs this set archive with a public <a href="https://github.com/Oak-Main/BountyCharts/blob/main/docs/fact-check-ledger.md">38-claim fact-check ledger</a> and strict <strong>No buy signals</strong> editorial neutrality.</p>
+  </section>
+
+  <section id="sources">
+    <h2>Sources</h2>
+    <p>Every set metadata field, collector number, and USD market or low quote on this page traces directly to the primary publisher announcements and public TCGCSV snapshot feeds listed below. Check the retrieval timestamp in the footer to verify exact snapshot currency before quoting a card.</p>
+    <ul class="sources">
+{{#each sources}}
+      <li><a href="{{ url }}">{{ name }}</a></li>
+{{/each}}
+    </ul>
+  </section>
+
+  </article>
+
+  <section id="card-list">
     <h2>Card list</h2>
     {{#if checklist_path}}<p><a href="{{ checklist_path }}">Printable checklist</a></p>{{/if}}
     <div class="tablewrap">
@@ -366,7 +447,7 @@
   </section>
 
   {{#if sealed}}
-  <section>
+  <section id="sealed-product">
     <h2>Sealed product</h2>
     <div class="tablewrap">
     <table>
@@ -393,15 +474,6 @@
     </div>
   </section>
   {{/if}}
-
-  <section>
-    <h2>Sources</h2>
-    <ul class="sources">
-{{#each sources}}
-      <li><a href="{{ url }}">{{ name }}</a></li>
-{{/each}}
-    </ul>
-  </section>
 
   </main>
 

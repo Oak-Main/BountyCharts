@@ -342,16 +342,19 @@ class CspDoesNotAllowInlineScript(unittest.TestCase):
         self.assertIn("'unsafe-inline'", self._directive(self._csp(), "style-src"))
 
     # The only executable scripts allowed: the GA4 loader (admitted by
-    # script-src https://www.googletagmanager.com) and its same-origin config
-    # file (admitted by 'self'). Neither is inline, so 'unsafe-inline' stays out.
-    GA4_SCRIPTS = (
+    # script-src https://www.googletagmanager.com), its same-origin config
+    # file, and fingerprinted same-origin client-side calculator scripts
+    # (admitted by 'self'). None are inline, so 'unsafe-inline' stays out.
+    ALLOWED_SCRIPTS = (
         re.compile(r'\bsrc="https://www\.googletagmanager\.com/gtag/js\?id=G-[A-Z0-9]+"'),
         re.compile(r'\bsrc="/assets/ga4\.[0-9a-f]{8}\.js"'),
+        re.compile(r'\bsrc="/assets/fee-calculator\.[0-9a-f]{8}\.js"'),
     )
 
     def test_no_executable_script_is_served(self):
         """Guards the assumption the tightened policy rests on: no inline
-        executable script, and no external script except the GA4 pair."""
+        executable script, and no external script except the GA4 loader and
+        approved fingerprinted same-origin assets."""
         for page in sorted(SITE.rglob("*.html")):
             with self.subTest(page=page.name):
                 src = page.read_text(encoding="utf-8")
@@ -359,7 +362,7 @@ class CspDoesNotAllowInlineScript(unittest.TestCase):
                     if "application/ld+json" in tag.lower():
                         continue
                     self.assertTrue(
-                        any(p.search(tag) for p in self.GA4_SCRIPTS),
+                        any(p.search(tag) for p in self.ALLOWED_SCRIPTS),
                         f"{page.name} serves an executable script: {tag}")
 
 

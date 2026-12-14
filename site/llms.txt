@@ -1,0 +1,16 @@
+# BountyCharts
+
+> Independent trading card price guides, December 2026 marketplace fee stacking math, Pokémon Delta Reign set snapshots, a 38-claim fact-check ledger, and runnable Python unit-economics models. Zero buy signals.
+
+## Canonical Markdown Mirrors
+
+- [A field guide to card prices.](https://bountycharts.com/index.md) — Explore trading card prices with the Pokémon Delta Reign set guide and independent field guides to card condition, collection value, and the metagame.
+- [TCG marketplace fees, compared honestly](https://bountycharts.com/selling-fees-comparison.md) — How trading card marketplace fees actually stack — listing fees, final-value fees, payment processing, and shipping subsidies compared across the major venues for card sellers.
+- [What are chase cards?](https://bountycharts.com/chase-cards-explained.md) — Chase cards explained: what makes a card a chase card, why they absorb so much of a set's value, and how they interact with sealed product and the metagame.
+- [How to price a card collection](https://bountycharts.com/how-to-price-a-card-collection.md) — The honest process for pricing a trading card collection: catalog it, grade condition consistently, find real comps, and subtract the true cost of selling — with a worked example.
+- [Riftbound card prices: what actually moves them](https://bountycharts.com/riftbound-card-price-guide.md) — How Riftbound card prices actually behave: release supply, chase-card demand, metagame results, and set cycles — the forces behind every price this site charts.
+- [When is card grading worth it?](https://bountycharts.com/card-grading-guide.md) — PSA, BGS, and CGC grading compared — how the services differ, what grading actually costs, and the honest math for when grading a card raises its value by more than it costs.
+- [What is the metagame?](https://bountycharts.com/what-is-the-metagame.md) — The metagame explained plainly: what "the meta" means in trading card games, how it forms from tournament results, and why it moves card prices the way it does.
+- [The card condition scale, honestly](https://bountycharts.com/card-condition-guide.md) — The trading card condition scale explained plainly — what near mint, lightly played, moderately played, heavily played, and damaged actually mean, and how to grade your own cards honestly.
+- [Sealed product or singles?](https://bountycharts.com/sealed-vs-singles.md) — Should you buy packs or buy the cards? How to think about sealed product versus singles: expected value, the gambling premium, and when each purchase actually makes sense.
+- [Pokémon TCG: Mega Evolution—Delta Reign](https://bountycharts.com/sets/delta-reign.md) — Delta Reign features Mega Rayquaza ex and three two-card Legendary Stadiums. Compare TCGplayer prices by collector number, printing, and sealed product.

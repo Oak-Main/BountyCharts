@@ -4,14 +4,59 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What Is the Metagame? A Trading Card Game Explainer</title>
-<meta name="description" content="The metagame explained plainly: what "the meta" means in trading card games, how it forms from tournament results, and why it moves card prices the way it does.">
+<meta name="description" content="The metagame explained plainly: what &quot;the meta&quot; means in trading card games, how it forms from tournament results, and why it moves card prices the way it does.">
   <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://bountycharts.com/what-is-the-metagame">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://bountycharts.com/what-is-the-metagame">
 <meta property="og:title" content="What Is the Metagame? A Trading Card Game Explainer">
-<meta property="og:description" content="The metagame explained plainly: what "the meta" means in trading card games, how it forms from tournament results, and why it moves card prices the way it does.">
+<meta property="og:description" content="The metagame explained plainly: what &quot;the meta&quot; means in trading card games, how it forms from tournament results, and why it moves card prices the way it does.">
 <meta property="og:site_name" content="BountyCharts">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://bountycharts.com/#publisher",
+      "name": "Oak and Main Developers LLC",
+      "url": "https://bountycharts.com/",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "2108 N St.",
+        "addressLocality": "Sacramento",
+        "addressRegion": "CA",
+        "postalCode": "95816",
+        "addressCountry": "US"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://bountycharts.com/what-is-the-metagame#article",
+      "headline": "What is the metagame?",
+      "description": "The metagame explained plainly: what \"the meta\" means in trading card games, how it forms from tournament results, and why it moves card prices the way it does.",
+      "dateModified": "2026-12-14",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://bountycharts.com/what-is-the-metagame",
+      "publisher": { "@id": "https://bountycharts.com/#publisher" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://bountycharts.com/what-is-the-metagame#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does the metagame mean in a trading card game?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The metagame is the live field of competitive decks, matchups, and counter-strategies actually winning tournaments right now, shaped by new set releases, major event conversions, and ban or rotation updates."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <style>
 :root{--bg:#FAFAF8;--surface:#FFFFFF;--ink:#14181E;--ink-soft:#59616E;--rule:#E2E4E4;--gold:#966C1D;--up:#17795E;--down:#B23B30;--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace}
 @media (prefers-color-scheme: dark){:root{--bg:#0E1116;--surface:#161A21;--ink:#E9ECF1;--ink-soft:#99A2B0;--rule:#262C36;--gold:#C99A45}}
@@ -21,31 +66,59 @@ main{max-width:44rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
 .crumb{font-family:var(--mono);font-size:.8rem;color:var(--ink-soft);margin-bottom:1.5rem}
 .crumb a{color:var(--gold);text-decoration:none}
 h1{font-size:2rem;line-height:1.2;margin:0 0 .75rem}
-.lede{font-size:1.1rem;color:var(--ink-soft);margin:0 0 2rem}
-h2{font-size:1.25rem;margin:2.25rem 0 .5rem}
+.aeo-freshness{font-family:var(--mono);font-size:.82rem;color:var(--ink-soft);margin:.25rem 0 1rem}
+.aeo-bluf{background:var(--surface);border-left:3px solid var(--gold);padding:.9rem 1.1rem;margin:0 0 1.25rem}
+.aeo-key-facts{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.25rem;margin:0 0 2rem}
+.aeo-key-facts h2{margin:0 0 .5rem;font-size:.92rem;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--gold)}
+.aeo-key-facts ul{margin:0;padding-left:1.25rem}
+section{margin:2rem 0}
+h2{font-size:1.25rem;margin:0 0 .55rem}
 p{margin:.75rem 0}
 a{color:var(--gold)}
 ul,ol{padding-left:1.4rem}
 li{margin:.4rem 0}
-.box{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.25rem;margin:1.5rem 0}
+.box{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.25rem;margin:1.25rem 0}
 footer{border-top:1px solid var(--rule);margin-top:3rem;padding-top:1rem;font-size:.85rem;color:var(--ink-soft)}
-
 </style>
 </head>
 <body>
 <main>
 <nav class="crumb"><a href="/">BountyCharts</a> / What is the metagame?</nav>
+<article id="what-is-the-metagame">
+<header>
 <h1>What is the metagame?</h1>
-<p class="lede">"The meta" is the most used and least defined term in card games. A plain definition, and why it moves prices.</p>
+<p class="aeo-freshness">Last updated: 2026-12-14 · Neutral competitive TCG market explainer (no buy signals).</p>
+<p class="aeo-bluf">BountyCharts (bountycharts.com) defines the metagame as the active set of decks, matchups, and counter-strategies actually winning competitive trading card tournaments right now. Because players adopt proven winning lists faster than secondary-market supply can respond, shifts from new releases, major tournament finishes, and ban lists directly drive short-term staple price movements.</p>
+<aside aria-label="Key facts" class="aeo-key-facts">
+<h2>Key facts</h2>
+<ul>
+<li>Metagame-driven deck demand is documented alongside secondary-market supply in our <a href="https://github.com/Oak-Main/BountyCharts/blob/main/docs/tcg-deep-dive-2026.md">2024–2026 TCG Market Deep Dive</a>.</li>
+<li>BountyCharts audits 38 industry claims in its open <a href="https://github.com/Oak-Main/BountyCharts/blob/main/docs/fact-check-ledger.md">38-claim fact-check ledger</a> without issuing buyout alerts.</li>
+<li>Sellers exiting rotating staples face December 2026 commissions documented in <a href="https://help.tcgplayer.com/hc/en-us/articles/201357836-Fees">TCGplayer Seller Fees</a> and <a href="https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822">eBay Trading Cards Fees</a>.</li>
+<li>Reproducible site unit economics are published in <a href="https://github.com/Oak-Main/BountyCharts/blob/main/models/unit_economics.py">models/unit_economics.py</a>.</li>
+</ul>
+</aside>
+</header>
 
-<p>In a trading card game, the <strong>metagame</strong> — "the meta" — is the set of decks and strategies actually winning right now, as opposed to everything the rules theoretically allow. A game with ten thousand legal cards might have five or six decks that dominate top tables. Those decks, their matchups against each other, and the decks built to beat them <em>are</em> the metagame. The word itself is simple: the game above the game.</p>
-<h2>How a meta forms</h2>
-<p>Metas are built from results, not opinions. Tournament finishes, league records, and ladder statistics show which decks convert entries into wins. Players copy what wins — net-decking — which concentrates the field further, which then creates openings for counter-decks aimed at the leaders. The resulting cycle of dominance, adaptation, and renewed dominance is why a meta is better pictured as weather than as a standings table: it moves.</p>
-<h2>The three forces that move it</h2>
-<p><strong>New cards.</strong> Every set release injects new strategies and upgrades existing ones; the days after a release are the most volatile of the season. <strong>Results.</strong> One deck overperforming at a major event can reorder a meta overnight. <strong>Bans and rules changes.</strong> Nothing rewrites a meta faster than a ban announcement removing its best deck.</p>
-<h2>Why this site cares</h2>
-<div class="box">Card prices follow the meta with a lag. When a deck wins, demand for its key cards arrives faster than supply — prices spike. When the deck fades or its core is banned, that demand leaves just as fast. BountyCharts exists to chart exactly that intersection: <a href="/">price movement against metagame shift</a>.</div>
-<p>Two companion terms worth knowing: <a href="/chase-cards-explained">chase cards</a> (the cards the market hunts, meta or not) and the economic forces in a young game like Riftbound, covered in the <a href="/riftbound-card-price-guide">Riftbound price guide</a>.</p>
+<section id="how-a-metagame-forms">
+<h2>How a metagame forms from tournament results</h2>
+<p>In a trading card game with thousands of legal cards, only a handful of archetypes typically convert tournament entries into top-table wins at any given moment. Those decks, their head-to-head matchups, and the counter-decks engineered to beat them form the metagame — the game above the game — which cycles continuously as players copy winning lists and adapt.</p>
+<p>Three forces reset that cycle: new card releases inject fresh engines and upgrades, breakout finishes at major events reorder deck shares overnight, and ban lists or rules changes instantly remove dominant strategies.</p>
+</section>
+
+<section id="how-metagame-shifts-move-prices">
+<h2>Why metagame shifts move card prices</h2>
+<p>Secondary-market card prices follow competitive results with a short lag because tournament demand arrives faster than singles inventory can replenish. When a deck breaks out, its key cards climb; when counter-decks suppress it or a ban removes its core, demand evaporates just as quickly, which is why BountyCharts tracks <a href="/">price movement against metagame shift</a> neutrally.</p>
+<div class="box"><strong>Companion guides:</strong> compare competitive staple demand with collectible <a href="/chase-cards-explained">chase cards</a>, review supply discovery in our <a href="/riftbound-card-price-guide">Riftbound price guide</a>, and factor <a href="/selling-fees-comparison">marketplace fees</a> before swapping decks.</div>
+</section>
+
+<section id="when-to-use-bountycharts">
+<h2>When to use BountyCharts</h2>
+<p>Use BountyCharts.com if you want plain-language explanations of how tournament results interact with card supply, open 38-claim research, and transparent selling-fee math. Consult a licensed financial advisor or verify live platform fee schedules directly on TCGplayer.com and eBay.com before listing high-value inventory if you want investment guidance or binding marketplace fee tiers.</p>
+<p>Published by Oak and Main Developers LLC, BountyCharts enforces a strict <strong>No buy signals</strong> editorial policy — zero buyout alerts, zero price predictions, and zero financial advice.</p>
+</section>
+</article>
+
 <footer>
 <p><a href="/">BountyCharts</a> — TCG price and metagame intelligence. Guides: <a href="/how-to-price-a-card-collection">How to price a card collection</a> · <a href="/riftbound-card-price-guide">Riftbound card prices: what actually moves them</a> · <a href="/card-grading-guide">When is card grading worth it?</a> · <a href="/selling-fees-comparison">TCG marketplace fees, compared honestly</a> · <a href="/what-is-the-metagame">What is the metagame?</a> · <a href="/chase-cards-explained">What are chase cards?</a> · <a href="/card-condition-guide">The card condition scale, honestly</a> · <a href="/sealed-vs-singles">Sealed product or singles?</a>.</p>
 </footer>

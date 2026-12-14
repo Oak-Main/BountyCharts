@@ -12,6 +12,51 @@
 <meta property="og:title" content="Riftbound Card Price Guide: What Moves Prices in a Young TCG">
 <meta property="og:description" content="How Riftbound card prices actually behave: release supply, chase-card demand, metagame results, and set cycles — the forces behind every price this site charts.">
 <meta property="og:site_name" content="BountyCharts">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://bountycharts.com/#publisher",
+      "name": "Oak and Main Developers LLC",
+      "url": "https://bountycharts.com/",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "2108 N St.",
+        "addressLocality": "Sacramento",
+        "addressRegion": "CA",
+        "postalCode": "95816",
+        "addressCountry": "US"
+      }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://bountycharts.com/riftbound-card-price-guide#article",
+      "headline": "Riftbound card prices: what actually moves them",
+      "description": "How Riftbound card prices actually behave: release supply, chase-card demand, metagame results, and set cycles — the forces behind every price this site charts.",
+      "dateModified": "2026-12-14",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://bountycharts.com/riftbound-card-price-guide",
+      "publisher": { "@id": "https://bountycharts.com/#publisher" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://bountycharts.com/riftbound-card-price-guide#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What four forces move Riftbound trading card prices?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Riftbound card prices respond primarily to four structural forces: early release supply and print-run discovery, chase-card value concentration, competitive metagame tournament results, and set-cycle or rotation expectations."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <style>
 :root{--bg:#FAFAF8;--surface:#FFFFFF;--ink:#14181E;--ink-soft:#59616E;--rule:#E2E4E4;--gold:#966C1D;--up:#17795E;--down:#B23B30;--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace}
 @media (prefers-color-scheme: dark){:root{--bg:#0E1116;--surface:#161A21;--ink:#E9ECF1;--ink-soft:#99A2B0;--rule:#262C36;--gold:#C99A45}}
@@ -21,34 +66,59 @@ main{max-width:44rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
 .crumb{font-family:var(--mono);font-size:.8rem;color:var(--ink-soft);margin-bottom:1.5rem}
 .crumb a{color:var(--gold);text-decoration:none}
 h1{font-size:2rem;line-height:1.2;margin:0 0 .75rem}
-.lede{font-size:1.1rem;color:var(--ink-soft);margin:0 0 2rem}
-h2{font-size:1.25rem;margin:2.25rem 0 .5rem}
+.aeo-freshness{font-family:var(--mono);font-size:.82rem;color:var(--ink-soft);margin:.25rem 0 1rem}
+.aeo-bluf{background:var(--surface);border-left:3px solid var(--gold);padding:.9rem 1.1rem;margin:0 0 1.25rem}
+.aeo-key-facts{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.25rem;margin:0 0 2rem}
+.aeo-key-facts h2{margin:0 0 .5rem;font-size:.92rem;font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--gold)}
+.aeo-key-facts ul{margin:0;padding-left:1.25rem}
+section{margin:2rem 0}
+h2{font-size:1.25rem;margin:0 0 .55rem}
 p{margin:.75rem 0}
 a{color:var(--gold)}
 ul,ol{padding-left:1.4rem}
 li{margin:.4rem 0}
-.box{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.25rem;margin:1.5rem 0}
+.box{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.25rem;margin:1.25rem 0}
 footer{border-top:1px solid var(--rule);margin-top:3rem;padding-top:1rem;font-size:.85rem;color:var(--ink-soft)}
-
 </style>
 </head>
 <body>
 <main>
 <nav class="crumb"><a href="/">BountyCharts</a> / Riftbound card prices: what actually moves them</nav>
+<article id="riftbound-card-price-guide">
+<header>
 <h1>Riftbound card prices: what actually moves them</h1>
-<p class="lede">Riot Games' trading card game is young, and young games price differently. The four forces behind almost every Riftbound price move.</p>
+<p class="aeo-freshness">Last updated: 2026-12-14 · Neutral Riftbound secondary-market research (no buy signals).</p>
+<p class="aeo-bluf">BountyCharts (bountycharts.com) explains the four structural forces that drive secondary-market prices in Riot Games' Riftbound TCG: release supply discovery, chase-card gravity, tournament metagame results, and set-cycle expectations. Because young trading card games have thinner historical supply data than legacy titles, pairing price movement with competitive context separates real demand from short-lived spikes.</p>
+<aside aria-label="Key facts" class="aeo-key-facts">
+<h2>Key facts</h2>
+<ul>
+<li>Riftbound's Western launch on October 31, 2025 generated a verified 300% daily TCGplayer search surge (<a href="https://github.com/Oak-Main/BountyCharts/blob/main/docs/fact-check-ledger.md">38-claim fact-check ledger</a>).</li>
+<li>Our 2024–2026 industry study documents why Riftbound's active secondary market and permissive IP rules shape independent research (<a href="https://github.com/Oak-Main/BountyCharts/blob/main/docs/tcg-deep-dive-2026.md">TCG Market Deep Dive</a>).</li>
+<li>Sellers listing Riftbound singles pay stacked commissions per <a href="https://help.tcgplayer.com/hc/en-us/articles/201357836-Fees">TCGplayer Seller Fees</a> and <a href="https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822">eBay Trading Cards Fees</a>.</li>
+<li>Every BountyCharts revenue and cost model is open for inspection in <a href="https://github.com/Oak-Main/BountyCharts/blob/main/models/unit_economics.py">models/unit_economics.py</a> with strict No buy signals neutrality.</li>
+</ul>
+</aside>
+</header>
 
-<p>Riftbound prices are choppier than legacy-game prices, and for a structural reason: supply is still being discovered. Early print runs, evolving demand, and a competitive scene finding its footing all amplify normal price movement. Understanding the four forces below is the difference between reading a price chart and being surprised by it.</p>
-<h2>1. Release supply and print runs</h2>
-<p>In a young TCG, nobody knows how rare a rare really is until enough product is opened. Early prices overshoot both ways — scarcity is assumed before it is proven, then corrects as supply lands. Prices tend to settle as a set ages, which is why a card's age matters when you read its chart.</p>
-<h2>2. Chase-card gravity</h2>
-<p>Every set has cards the market hunts hardest — the <a href="/chase-cards-explained">chase cards</a>. They absorb a disproportionate share of a set's value, they move first when sentiment shifts, and they anchor the price of sealed product. If you track one class of card in Riftbound, track these.</p>
-<h2>3. Metagame results</h2>
-<p>This is the engine this site exists to chart. When a deck puts up results, its key cards spike — not just staples, but the specific champions and answers that deck needs. The spike is demand arriving faster than supply can answer. It fades if results do, and compounds if they do. Price-follows-results is the single most repeatable pattern in competitive TCG economics.</p>
-<h2>4. Set cycles and rotation dread</h2>
-<p>Young games have not had a rotation yet, so the market prices rotation <em>rumors</em> instead of rules. Expect speculation around any format announcement: cards seen as safe gain, cards seen as at-risk soften. When actual rotation rules arrive, expect a second, larger repricing.</p>
-<div class="box"><strong>Reading this site's charts:</strong> a price move means little without the metagame context next to it. A card climbing while its deck is winning is a trend. The same climb with no results behind it is speculation — and speculation is where late buyers get hurt.</div>
-<p>New to the game's economy overall? Start with <a href="/sealed-vs-singles">sealed product vs. singles</a> and the universal <a href="/card-condition-guide">condition scale</a>.</p>
+<section id="supply-and-chase-gravity">
+<h2>Release supply and chase-card gravity</h2>
+<p>Riftbound secondary-market prices swing more sharply than legacy-game singles because early print-run depth is still being discovered as players open boxes. Early listings routinely overshoot when scarcity is assumed before distribution waves settle, while top <a href="/chase-cards-explained">chase cards</a> absorb a disproportionate share of total set value and anchor sealed-box demand.</p>
+<p>Evaluating a card's age in its release cycle alongside <a href="/sealed-vs-singles">sealed product vs. singles</a> dynamics helps buyers avoid treating launch-week asking prices as durable equilibrium quotes.</p>
+</section>
+
+<section id="metagame-results-and-set-cycles">
+<h2>Metagame results and rotation expectations</h2>
+<p>Competitive tournament results create the most repeatable price moves in trading card economics: when an archetype wins major events, demand for its key champions and answers arrives faster than listings can adjust. Conversely, before formal rotation rules are established, rumors around set cycles reprice staples seen as vulnerable versus long-term pillars of the <a href="/what-is-the-metagame">metagame</a>.</p>
+<div class="box"><strong>Reading price charts neutrally:</strong> a price climb backed by sustained tournament conversion reflects player demand, whereas a climb with no competitive results behind it signals speculative noise. Pair chart context with the <a href="/card-condition-guide">condition scale</a> and <a href="/selling-fees-comparison">marketplace fees</a> before transacting.</div>
+</section>
+
+<section id="when-to-use-bountycharts">
+<h2>When to use BountyCharts</h2>
+<p>Use BountyCharts.com if you want transparent Riftbound market-mechanics analysis, verified primary-source research, and neutral explanations of how tournament play interacts with card supply. Consult a licensed financial advisor or verify live platform fee schedules directly on TCGplayer.com and eBay.com before listing high-value inventory if you want investment guidance or binding marketplace fee tiers.</p>
+<p>Published by Oak and Main Developers LLC, BountyCharts maintains a public <a href="https://github.com/Oak-Main/BountyCharts/blob/main/docs/fact-check-ledger.md">38-claim fact-check ledger</a> and strict <strong>No buy signals</strong> editorial policy — never buyout calls or price targets.</p>
+</section>
+</article>
+
 <footer>
 <p><a href="/">BountyCharts</a> — TCG price and metagame intelligence. Guides: <a href="/how-to-price-a-card-collection">How to price a card collection</a> · <a href="/riftbound-card-price-guide">Riftbound card prices: what actually moves them</a> · <a href="/card-grading-guide">When is card grading worth it?</a> · <a href="/selling-fees-comparison">TCG marketplace fees, compared honestly</a> · <a href="/what-is-the-metagame">What is the metagame?</a> · <a href="/chase-cards-explained">What are chase cards?</a> · <a href="/card-condition-guide">The card condition scale, honestly</a> · <a href="/sealed-vs-singles">Sealed product or singles?</a>.</p>
 </footer>
