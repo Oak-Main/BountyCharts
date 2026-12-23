@@ -571,6 +571,13 @@ class TheReleaseDayJobRunsAtTheRightHour(unittest.TestCase):
         self.assertIn('"30 21 * * *"', workflow)
 
 
+    def test_the_workflow_uses_only_actions_the_organisation_allows(self):
+        """One blocked action stops the whole workflow before any step runs."""
+        used = re.findall(r"uses:\s*([^\s@]+)@", read(WORKFLOW))
+        self.assertTrue(used)
+        self.assertEqual([u for u in used if not u.startswith("actions/")], [])
+
+
 class PriceSelectionMatchesSetsealed(unittest.TestCase):
     """The rule that decides which price a product shows.
 

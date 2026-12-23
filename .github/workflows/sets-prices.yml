@@ -159,18 +159,17 @@ jobs:
           ref="refs/heads/$REVIEW_BRANCH"
           git push --force-with-lease="$ref:$PREVIOUS_HEAD" origin "$head:$ref"
 
+      # Plain git and gh, not peter-evans/create-pull-request: the Oak-Main Actions
+      # policy blocks that action, which stopped this workflow starting from
+      # 2026-12-21. The branch is reset to one commit on top of main, as before.
       - name: Open a new draft pull request
         id: open_draft
         if: steps.candidate.outputs.changed == 'true' && steps.review.outputs.number == ''
         continue-on-error: true
-        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
-        with:
-          base: main
-          branch: ${{ env.REVIEW_BRANCH }}
-          delete-branch: false
-          commit-message: "chore(sets): refresh TCGCSV prices"
-          title: "chore(sets): refresh TCGCSV prices"
-          body: |
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TREE: ${{ steps.candidate.outputs.tree }}
+          BODY: |
             Automated price refresh for the set pages.
 
             Prices come from TCGCSV, the same source SetSealed's nightly
@@ -178,13 +177,20 @@ jobs:
             time BountyCharts retrieved the snapshot separately.
 
             This is a draft. Merging it is the owner's decision.
-          draft: true
-          add-paths: |
-            data/sets
-            site/sets
-            site/sitemap.xml
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          title='chore(sets): refresh TCGCSV prices'
+          ref="refs/heads/$REVIEW_BRANCH"
+          # Empty when the branch does not exist yet, which makes the lease
+          # require that it still does not exist.
+          previous=$(git ls-remote origin "$ref" | cut -f1)
+          head=$(git commit-tree "$TREE" -p "$GITHUB_SHA" -m "$title")
+          git push --force-with-lease="$ref:$previous" origin "$head:$ref"
+          gh pr create --draft --base main --head "$REVIEW_BRANCH" --title "$title" --body "$BODY"
 
-      # Oak-Main restricts PR creation by GITHUB_TOKEN. The action can still
+      # Oak-Main restricts PR creation by GITHUB_TOKEN. The step above can still
       # push a review branch. Hand off only the exact validated candidate.
       - name: Verify the review branch and record draft status
         if: steps.candidate.outputs.changed == 'true'
