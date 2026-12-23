@@ -468,6 +468,52 @@ class TheCommittedPageMatchesTheDataFile(unittest.TestCase):
             "site/sitemap.xml is stale -- run python3 scripts/build_sets.py")
 
 
+class ThePagePrintsTheSnapshotDate(unittest.TestCase):
+    """The page's dates must be the data file's retrieval date, never a date
+    typed into the template.
+
+    The visible "Last updated" and both dateModified values used to be
+    typed into the template, so the page claimed an older update than the
+    prices it printed. They bind to the set's own data file now, and a
+    typed-in date coming back must fail here.
+    """
+
+    def test_the_visible_date_and_both_datemodified_are_the_retrieval_date(self):
+        """Every set page: the visible date and each dateModified must equal
+        the data file's retrieved_at_utc date, or the page is claiming an
+        update it did not make."""
+        for data_path in sorted((ROOT / "data" / "sets").glob("*.json")):
+            data = json.loads(read(data_path))
+            slug = data.get("slug") or data_path.stem
+            retrieved = data.get("retrieved_at_utc") or ""
+            with self.subTest(set=slug):
+                self.assertTrue(retrieved,
+                                f"{data_path.name} has no retrieval date to print")
+                expected = retrieved[:10]
+                page = read(ROOT / "site" / "sets" / f"{slug}.html")
+                visible = re.findall(r"Last updated: (\d{4}-\d{2}-\d{2})", page)
+                self.assertEqual(
+                    visible, [expected],
+                    "the visible date must be the data file's retrieval date")
+                modified = re.findall(r'"dateModified":\s*"(\d{4}-\d{2}-\d{2})"', page)
+                self.assertEqual(
+                    len(modified), 2,
+                    "the page carries exactly two dateModified values, one per JSON-LD block")
+                self.assertEqual(
+                    modified, [expected, expected],
+                    "both dateModified values must be the data file's retrieval date")
+
+    def test_no_date_is_typed_into_the_template(self):
+        """Both dateModified lines and the visible "Last updated" are the
+        three places a date is printed. A date typed into any of them goes
+        stale the night after it is written."""
+        typed = re.findall(r"\d{4}-\d{2}-\d{2}", read(TEMPLATE))
+        self.assertEqual(
+            typed, [],
+            "a typed-in date goes stale the night after it is written; the "
+            "template must print the data file's retrieval date instead")
+
+
 class TheDataFileIsAWellFormedCardList(unittest.TestCase):
     """The card list has to be a list, numbered, and sourced."""
 
