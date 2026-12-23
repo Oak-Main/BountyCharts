@@ -65,6 +65,15 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      # A blocked action once kept this workflow from starting at all, and
+      # the set pages quietly went on printing their last snapshot. Reading
+      # the data files BEFORE this run refreshes them makes that silence
+      # visible: a warning in the run summary, never a failure, because the
+      # step that reports staleness must not stop the refresh that would
+      # fix what it is warning about.
+      - name: Warn when the committed snapshot is stale
+        run: python3 scripts/check_price_freshness.py
+
       - name: Find the reserved draft
         id: review
         env:
