@@ -3,8 +3,8 @@ title: "A field guide to card prices."
 canonical_url: "https://bountycharts.com/"
 route: "/"
 article_id: "bountycharts-tcg-research"
-last_updated: "2026-12-14"
-content_sha256: "0178ce72c17a3d0caad64d719d0cc0fa6fc32a623d4c52674aeb4c1beedeaf0e"
+last_updated: "2026-12-24"
+content_sha256: "3b2c10b89d8708fc95bd96cc87900c20ac227b5ba056a9586562e77914181a0f"
 description: "Explore trading card prices with the Pokémon Delta Reign set guide and independent field guides to card condition, collection value, and the metagame."
 ---
 # A field guide to card prices.
@@ -26,9 +26,9 @@ Trading card marketplaces calculate commissions and processing fees on different
 
 | Channel | Commission / Base Rate | Transaction / Per-Order Fee | Fee Base & Cap |
 | --- | --- | --- | --- |
-| TCGplayer Marketplace Level 1–4 | 10.75% subtotal commission | 2.5% + $0.30 | Capped at $75/product; processing on order total incl. shipping & tax |
-| TCGplayer Pro | 9.25% commission | 2.5% + $0.30 | Pro commission rate plus processing on order total incl. shipping & tax |
-| TCGplayer Direct | <= $2.49: 50%; > $2.49: $1.12 + 8.95% | + 2.5% (> $2.49 tier) | Tiered at $2.49 item price |
+| TCGplayer Marketplace Level 1–4 | 10.75% commission | 2.5% + $0.30 | Commission on item (capped at $75/product) and shipping; processing on order total incl. shipping & tax |
+| TCGplayer Pro | 9.25% commission + 2.5% Pro Fee | 2.5% + $0.30 | Both on item (each capped at $75/product) and shipping; processing on order total incl. shipping & tax |
+| TCGplayer Direct | <= $2.49: 50%; > $2.49: $1.12 per card + 8.95% | + 2.5% (> $2.49 tier) | On the item price only; 8.95% capped at $75/item |
 | eBay Trading Cards | 13.25% up to $7,500 (2.35% above) | $0.30 (<= $10) or $0.40 (> $10) | Item + shipping + buyer sales tax |
 | Local Game Store / In-Person | 0% platform fee | $0.00 | Buy-list cash or trade spread vs. market comps |
 

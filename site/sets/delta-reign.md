@@ -3,13 +3,13 @@ title: "Pokémon TCG: Mega Evolution—Delta Reign"
 canonical_url: "https://bountycharts.com/sets/delta-reign"
 route: "/sets/delta-reign"
 article_id: "set-delta-reign"
-last_updated: "2026-12-14"
-content_sha256: "4fdc165fa004f623061a05c57ace5994e81da16afb07512c0e1480b8be889708"
+last_updated: "2026-12-23"
+content_sha256: "7c9bad8993b91162ab192adf19a6ecc11a0c53b0749c42b17ec9d2b56fbf3607"
 description: "Delta Reign features Mega Rayquaza ex and three two-card Legendary Stadiums. Compare TCGplayer prices by collector number, printing, and sealed product."
 ---
 # Pokémon TCG: Mega Evolution—Delta Reign
 
-Last updated: 2026-12-14 · TCGCSV snapshot 2026-11-14 20:06:13 UTC · Neutral price research (no buy signals).
+Last updated: 2026-12-23 · TCGCSV snapshot 2026-12-22 20:05:36 UTC · Neutral price research (no buy signals).
 
 Delta Reign features Mega Rayquaza ex and three two-card Legendary Stadiums. Compare TCGplayer prices by collector number, printing, and sealed product.
 
@@ -36,7 +36,7 @@ Common 50 · Uncommon 33 · Rare 10 · Double Rare 10 · Ultra Rare 17 · Illust
 
 TCGplayer reports a market price for 141 of 141 numbered cards in this snapshot, where Market reflects recent completed sales of the printing shown and Low reflects the lowest listed asking price. Each field is labeled separately when unavailable because source-reported USD snapshot values are not guaranteed transaction prices.
 
-Most of the quoted value sits in a few cards. The ten highest market prices account for 84% of the total for one copy of each priced single, led by Mega Rayquaza ex 138/103 (Special Illustration Rare) at $301.97. Of the 141 quoted singles, 99 trade under $1.
+Most of the quoted value sits in a few cards. The ten highest market prices account for 87% of the total for one copy of each priced single, led by Mega Rayquaza ex 138/103 (Special Illustration Rare) at $247.72. Of the 141 quoted singles, 102 trade under $1.
 
 When comparing two copies, match the collector number and finish first. For sealed products, check whether the listing covers one box or a case before comparing prices.
 

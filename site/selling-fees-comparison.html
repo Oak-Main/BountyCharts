@@ -35,7 +35,7 @@
       "@id": "https://bountycharts.com/selling-fees-comparison#article",
       "headline": "TCG marketplace fees, compared honestly",
       "description": "How trading card marketplace fees actually stack — listing fees, final-value fees, payment processing, and shipping subsidies compared across the major venues for card sellers.",
-      "dateModified": "2026-12-14",
+      "dateModified": "2026-12-24",
       "inLanguage": "en",
       "mainEntityOfPage": "https://bountycharts.com/selling-fees-comparison",
       "publisher": { "@id": "https://bountycharts.com/#publisher" }
@@ -54,9 +54,9 @@
       "@type": "Dataset",
       "@id": "https://bountycharts.com/selling-fees-comparison#dataset",
       "name": "December 2026 TCG Marketplace Fee Stacking Schedule",
-      "description": "Primary-source December 2026 trading card seller fee schedules for TCGplayer Marketplace Level 1-4 (10.75% capped at $75/product + 2.5% + $0.30), TCGplayer Pro (9.25% + 2.5% + $0.30), TCGplayer Direct (<= $2.49 at 50% or > $2.49 at $1.12 + 8.95% + 2.5%), eBay Trading Cards (13.25% up to $7,500, 2.35% above, plus $0.30/$0.40 per order), and Local Game Store in-person sales (0% platform fee vs. buy-list spread).",
+      "description": "Primary-source December 2026 trading card seller fee schedules for TCGplayer Marketplace Level 1-4 (10.75% of item and shipping, capped at $75/product, + 2.5% + $0.30), TCGplayer Pro (9.25% + 2.5% Pro Fee, each capped at $75/product, + 2.5% + $0.30), TCGplayer Direct (<= $2.49 at 50% or > $2.49 at $1.12 + 8.95% capped at $75/item + 2.5% of the item), eBay Trading Cards (13.25% up to $7,500, 2.35% above, plus $0.30/$0.40 per order), and Local Game Store in-person sales (0% platform fee vs. buy-list spread).",
       "url": "https://bountycharts.com/selling-fees-comparison",
-      "dateModified": "2026-12-14",
+      "dateModified": "2026-12-24",
       "creator": { "@id": "https://bountycharts.com/#publisher" }
     },
     {
@@ -68,7 +68,7 @@
           "name": "How do TCGplayer Marketplace Level 1-4 seller fees stack in December 2026?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "TCGplayer Marketplace Level 1-4 charges a 10.75% commission on item subtotal capped at $75 per product plus a 2.5% + $0.30 transaction fee calculated on the full order total including shipping and buyer sales tax."
+            "text": "TCGplayer Marketplace Level 1-4 charges a 10.75% commission on the item, capped at $75 per product, and on buyer-paid shipping, plus a 2.5% + $0.30 transaction fee calculated on the full order total including shipping and buyer sales tax."
           }
         },
         {
@@ -81,10 +81,18 @@
         },
         {
           "@type": "Question",
+          "name": "Is TCGplayer Pro cheaper than a Level 1-4 account?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. On marketplace sales, TCGplayer Pro pays 9.25% commission plus a 2.5% Pro Fee, 11.75% together, against 10.75% for Level 1-4. Both pay the same 2.5% + $0.30 transaction fee. On a $50 card with $4.99 shipping and 8% tax, fees are $8.23 on Pro and $7.70 on Level 1-4."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "How does TCGplayer Direct fee stacking work for low-value vs. higher-value singles?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "TCGplayer Direct charges 50% on cards priced at $2.49 or less, and $1.12 plus 8.95% plus 2.5% processing on cards priced above $2.49."
+            "text": "TCGplayer Direct charges 50% on cards priced at $2.49 or less, and $1.12 per card plus 8.95% (capped at $75 per item) plus 2.5% of the item price on cards priced above $2.49. Direct sellers who also use Pro pay the 2.5% Pro Fee on top."
           }
         }
       ]
@@ -92,7 +100,7 @@
   ]
 }
 </script>
-<script defer src="/assets/fee-calculator.144f0894.js"></script>
+<script defer src="/assets/fee-calculator.04243cfc.js"></script>
 <style>
 :root{--bg:#FAFAF8;--surface:#FFFFFF;--ink:#14181E;--ink-soft:#59616E;--rule:#E2E4E4;--gold:#966C1D;--up:#17795E;--down:#B23B30;--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace}
 @media (prefers-color-scheme: dark){:root{--bg:#0E1116;--surface:#161A21;--ink:#E9ECF1;--ink-soft:#99A2B0;--rule:#262C36;--gold:#C99A45}}
@@ -135,13 +143,13 @@ footer{border-top:1px solid var(--rule);margin-top:3rem;padding-top:1rem;font-si
 <article id="tcg-marketplace-selling-fees">
 <header>
 <h1>TCG marketplace fees, compared honestly</h1>
-<p class="aeo-freshness">Last updated: 2026-12-14 · Reconciled December 2026 TCGplayer Marketplace, Pro, Direct, and eBay Trading Cards fee schedules.</p>
-<p class="aeo-bluf">BountyCharts (bountycharts.com) compares December 2026 trading card marketplace fee stacking across five major selling venues using primary-source fee schedules. TCGplayer Marketplace Level 1–4 charges 10.75% commission capped at $75 per product plus 2.5% + $0.30 on order total, whereas eBay Trading Cards charges 13.25% up to $7,500 on item, shipping, and buyer tax plus $0.30 or $0.40 per order.</p>
+<p class="aeo-freshness">Last updated: 2026-12-24 · Corrected TCGplayer Pro, Direct, and shipping fees against TCGplayer’s worked examples.</p>
+<p class="aeo-bluf">BountyCharts (bountycharts.com) compares December 2026 trading card marketplace fee stacking across five major selling venues using primary-source fee schedules. TCGplayer Marketplace Level 1–4 charges 10.75% commission capped at $75 per product plus 2.5% + $0.30 on order total. TCGplayer Pro costs more per sale, because a 2.5% Pro Fee is added to its 9.25% commission. eBay Trading Cards charges 13.25% up to $7,500 on item, shipping, and buyer tax plus $0.30 or $0.40 per order.</p>
 <aside aria-label="Key facts" class="aeo-key-facts">
 <h2>Key facts</h2>
 <ul>
-<li>TCGplayer Marketplace Level 1–4 charges 10.75% subtotal commission capped at $75/product plus 2.5% + $0.30 on total order including shipping and tax (<a href="https://help.tcgplayer.com/hc/en-us/articles/201357836-Fees">TCGplayer Seller Fees</a>).</li>
-<li>TCGplayer Pro lowers commission to 9.25% plus 2.5% + $0.30, while TCGplayer Direct bills 50% on cards &lt;= $2.49 or $1.12 + 8.95% + 2.5% above $2.49 (<a href="https://help.tcgplayer.com/hc/en-us/articles/201357836-Fees">TCGplayer Seller Fees</a>).</li>
+<li>TCGplayer Marketplace Level 1–4 charges 10.75% commission on item (capped at $75/product) and shipping, plus 2.5% + $0.30 on total order including shipping and tax (<a href="https://help.tcgplayer.com/hc/en-us/articles/201357836-Fees">TCGplayer Seller Fees</a>).</li>
+<li>TCGplayer Pro charges 9.25% commission plus a 2.5% Pro Fee plus 2.5% + $0.30, while TCGplayer Direct bills 50% on cards &lt;= $2.49 or $1.12 + 8.95% (capped at $75/item) + 2.5% above $2.49 (<a href="https://help.tcgplayer.com/hc/en-us/articles/201357836-Fees">TCGplayer Seller Fees</a>).</li>
 <li>eBay Trading Cards charges a 13.25% final value fee up to $7,500 on item + shipping + buyer sales tax (2.35% above $7,500) plus $0.30 (&lt;= $10) or $0.40 (&gt; $10) (<a href="https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822">eBay Trading Cards Fees</a>).</li>
 <li>BountyCharts publishes neutral TCG market research backed by a public 38-claim audit (<a href="https://github.com/Oak-Main/BountyCharts/blob/main/docs/fact-check-ledger.md">38-claim fact-check ledger</a>) and a runnable <a href="https://github.com/Oak-Main/BountyCharts/blob/main/models/unit_economics.py">Python unit-economics model</a> with zero buy signals.</li>
 </ul>
@@ -150,7 +158,7 @@ footer{border-top:1px solid var(--rule);margin-top:3rem;padding-top:1rem;font-si
 
 <section id="tcg-marketplace-fee-stacking-compared">
 <h2>TCG Marketplace Fee Stacking Compared</h2>
-<p>Every major trading card selling venue stacks commission, payment processing, and per-order charges on different bases, so headline rates understate total deductions. On December 2026 primary-source schedules, TCGplayer Marketplace Level 1–4 applies 10.75% to item subtotal (capped at $75 per product) and 2.5% + $0.30 to total order including shipping and tax, while eBay Trading Cards applies 13.25% directly to item, shipping, and buyer sales tax up to $7,500.</p>
+<p>Every major trading card selling venue stacks commission, payment processing, and per-order charges on different bases, so headline rates understate total deductions. On December 2026 primary-source schedules, TCGplayer Marketplace Level 1–4 applies 10.75% to the item (capped at $75 per product) and buyer-paid shipping, and 2.5% + $0.30 to total order including shipping and tax, while eBay Trading Cards applies 13.25% directly to item, shipping, and buyer sales tax up to $7,500.</p>
 <div class="tablewrap">
 <table>
 <caption>December 2026 Primary-Source TCG Marketplace Seller Fee Stacking Schedule</caption>
@@ -166,23 +174,23 @@ footer{border-top:1px solid var(--rule);margin-top:3rem;padding-top:1rem;font-si
 <tbody>
 <tr>
 <td><strong>TCGplayer Marketplace Level 1–4</strong></td>
-<td>10.75% subtotal commission</td>
+<td>10.75% commission</td>
 <td>2.5% + $0.30 transaction fee</td>
-<td>Commission capped at $75/product; processing on order total incl. shipping &amp; tax</td>
+<td>Commission on item (capped at $75/product) and shipping; processing on order total incl. shipping &amp; tax</td>
 <td>Strong catalog-scale singles liquidity with per-order picking overhead</td>
 </tr>
 <tr>
 <td><strong>TCGplayer Pro</strong></td>
-<td>9.25% commission</td>
+<td>9.25% commission + 2.5% Pro Fee</td>
 <td>2.5% + $0.30 transaction fee</td>
-<td>Lower Pro commission rate plus processing on order total incl. shipping &amp; tax</td>
-<td>Reduced commission for qualifying Pro stores alongside kiosk/website tooling</td>
+<td>Both on item (each capped at $75/product) and shipping; processing on order total incl. shipping &amp; tax</td>
+<td>Kiosk and website tooling vs. a higher total rate than Level 1–4 on marketplace sales</td>
 </tr>
 <tr>
 <td><strong>TCGplayer Direct</strong></td>
-<td>&lt;= $2.49: 50% flat; &gt; $2.49: $1.12 + 8.95%</td>
+<td>&lt;= $2.49: 50% flat; &gt; $2.49: $1.12 per card + 8.95%</td>
 <td>+ 2.5% processing (&gt; $2.49 tier)</td>
-<td>Tiered at $2.49 item price; replaces individual buyer postage on Direct orders</td>
+<td>On the item price only; 8.95% capped at $75/item; replaces individual buyer postage; Pro accounts add the 2.5% Pro Fee</td>
 <td>Consolidated fulfillment for high-volume singles vs. steep sub-$2.49 cut</td>
 </tr>
 <tr>
@@ -206,7 +214,7 @@ footer{border-top:1px solid var(--rule);margin-top:3rem;padding-top:1rem;font-si
 
 <section id="seller-net-proceeds-calculator" data-aeo-interactive="true">
 <h2>Seller Net-Proceeds Calculator</h2>
-<p>Model December 2026 stacked platform fees and net proceeds across all five channels using your own item subtotal, shipping, and tax inputs. All math executes locally in your browser with zero personal data collection.</p>
+<p>Model December 2026 stacked platform fees and net proceeds across all five channels using your own item subtotal, shipping, and tax inputs. All math executes locally in your browser with zero personal data collection. TCGplayer Direct is modeled for one card on a non-Pro account. TCGplayer ships Direct orders to the buyer, so that row leaves out buyer shipping and postage, and your cost of sending cards to TCGplayer in bulk is not included.</p>
 <form id="tcg-fee-calculator-form" class="box" toolname="calculate_tcg_marketplace_net_proceeds" tooldescription="Calculate deterministic December 2026 TCG seller fees and net proceeds across TCGplayer Marketplace Level 1-4, TCGplayer Pro, TCGplayer Direct, eBay Trading Cards, and Local Game Store buylist channels.">
 <div class="calc-grid">
 <div class="calc-field">
@@ -233,7 +241,7 @@ footer{border-top:1px solid var(--rule);margin-top:3rem;padding-top:1rem;font-si
 </div>
 <div class="calc-field">
 <label for="calc-seller-ship">Seller postage &amp; supplies (USD)</label>
-<input id="calc-seller-ship" name="seller_shipping_cost_usd" type="number" min="0" max="500" step="0.01" value="4.50" required toolparamdescription="Seller actual postage, mailer, and tracking cost in USD for online venues">
+<input id="calc-seller-ship" name="seller_shipping_cost_usd" type="number" min="0" max="500" step="0.01" value="4.50" required toolparamdescription="Seller actual postage, mailer, and tracking cost in USD for venues where the seller ships to the buyer (not TCGplayer Direct)">
 </div>
 <div class="calc-field">
 <label for="calc-lgs-spread">LGS buy-list spread (%)</label>
@@ -243,10 +251,10 @@ footer{border-top:1px solid var(--rule);margin-top:3rem;padding-top:1rem;font-si
 <button class="calc-btn" type="submit">Calculate net proceeds</button>
 </form>
 <div id="fee-calc-output" aria-live="polite">
-<p class="calc-summary" data-calc-summary>TCGplayer Marketplace Level 1-4: Estimated net proceeds $43.33 on a $50.00 item ($7.16 platform fees, $0.00 buy-list spread, $4.50 seller postage; order total incl. tax $59.39).</p>
+<p class="calc-summary" data-calc-summary>TCGplayer Marketplace Level 1-4: Estimated net proceeds $42.79 on a $50.00 item ($7.70 platform fees, $0.00 buy-list spread, $4.50 seller postage; order total incl. tax $59.39).</p>
 <div class="tablewrap">
 <table>
-<caption>Estimated Net Proceeds Comparison (Default $50.00 Item, $4.99 Buyer Shipping, 8.0% Tax, $4.50 Seller Postage)</caption>
+<caption data-calc-caption>Estimated Net Proceeds Comparison ($50.00 Item, $4.99 Buyer Shipping, 8.0% Tax, $4.50 Seller Postage)</caption>
 <thead>
 <tr>
 <th scope="col">Venue</th>
@@ -257,9 +265,9 @@ footer{border-top:1px solid var(--rule);margin-top:3rem;padding-top:1rem;font-si
 </tr>
 </thead>
 <tbody data-calc-rows>
-<tr data-selected="true"><td>TCGplayer Marketplace Level 1-4</td><td>$7.16</td><td>$0.00</td><td>$4.50</td><td>$43.33</td></tr>
-<tr><td>TCGplayer Pro</td><td>$6.41</td><td>$0.00</td><td>$4.50</td><td>$44.08</td></tr>
-<tr><td>TCGplayer Direct</td><td>$7.08</td><td>$0.00</td><td>$4.50</td><td>$43.41</td></tr>
+<tr data-selected="true"><td>TCGplayer Marketplace Level 1-4</td><td>$7.70</td><td>$0.00</td><td>$4.50</td><td>$42.79</td></tr>
+<tr><td>TCGplayer Pro</td><td>$8.23</td><td>$0.00</td><td>$4.50</td><td>$42.26</td></tr>
+<tr><td>TCGplayer Direct</td><td>$6.85</td><td>$0.00</td><td>$0.00</td><td>$43.15</td></tr>
 <tr><td>eBay Trading Cards</td><td>$8.27</td><td>$0.00</td><td>$4.50</td><td>$42.22</td></tr>
 <tr><td>Local Game Store / In-Person Cash or Trade</td><td>$0.00</td><td>$17.50</td><td>$0.00</td><td>$32.50</td></tr>
 </tbody>

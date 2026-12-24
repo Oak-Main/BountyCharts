@@ -326,6 +326,11 @@ def build_scope(data: dict, slug: str | None = None) -> dict:
         "prices_as_of_display": prices_as_of.replace("T", " ").replace("Z", " UTC")
         if prices_as_of else "—",
         "retrieved_at_utc": retrieved,
+        # The plain date the page prints: the visible "Last updated" and
+        # both dateModified values bind to it, so the page can never claim
+        # an update older or newer than the snapshot it actually prints.
+        # Same value the sitemap's lastmod already uses.
+        "retrieved_date": retrieved[:10],
         "sources": data.get("sources") or [],
         "robots_content": ROBOTS_INDEXABLE,
         "prices_pending": state == "from-release-day",

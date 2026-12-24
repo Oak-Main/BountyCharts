@@ -55,7 +55,7 @@
       "name": "BountyCharts Open TCG Research, 38-Claim Fact-Check Ledger & December 2026 Fee Stacking Dataset",
       "description": "Primary-source trading card research covering 38 audited market claims, runnable Python unit-economics models, Pokémon Delta Reign set snapshots, and December 2026 TCGplayer and eBay Trading Cards fee schedules.",
       "url": "https://bountycharts.com/",
-      "dateModified": "2026-12-14",
+      "dateModified": "2026-12-24",
       "creator": { "@id": "https://bountycharts.com/#publisher" }
     },
     {
@@ -84,7 +84,7 @@
           "name": "How do TCGplayer and eBay Trading Cards seller fees compare in December 2026?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "TCGplayer Marketplace Level 1-4 charges 10.75% commission capped at $75 per product plus 2.5% + $0.30 on total order including shipping and tax, TCGplayer Pro charges 9.25% plus 2.5% + $0.30, TCGplayer Direct charges 50% on cards $2.49 or less or $1.12 + 8.95% + 2.5% above $2.49, and eBay Trading Cards charges 13.25% up to $7,500 (2.35% above) plus $0.30 or $0.40 per order."
+            "text": "TCGplayer Marketplace Level 1-4 charges 10.75% commission on the item (capped at $75 per product) and shipping, plus 2.5% + $0.30 on total order including shipping and tax, TCGplayer Pro charges 9.25% commission plus a 2.5% Pro Fee plus 2.5% + $0.30, TCGplayer Direct charges 50% on cards $2.49 or less or $1.12 + 8.95% (capped at $75 per item) + 2.5% above $2.49, and eBay Trading Cards charges 13.25% up to $7,500 (2.35% above) plus $0.30 or $0.40 per order."
           }
         }
       ]
@@ -442,7 +442,7 @@
         <div class="eyebrow hero-label">Trading card research</div>
         <h1 id="hero-title">A field guide to <em>card prices.</em></h1>
         <p class="intro aeo-bluf">BountyCharts (bountycharts.com) publishes neutral trading card price guides, Pokémon Delta Reign collector-number snapshots, and December 2026 marketplace fee stacking math backed by a public 38-claim fact-check ledger and runnable Python unit-economics models. Published by Oak and Main Developers LLC, the site maintains strict No buy signals editorial neutrality with zero price targets or investment advice.</p>
-        <div class="aeo-freshness">Last updated: 2026-12-14 · Reconciled December 2026 TCGplayer and eBay Trading Cards fee schedules.</div>
+        <div class="aeo-freshness">Last updated: 2026-12-24 · Corrected TCGplayer Pro, Direct, and shipping fees.</div>
         <div class="hero-actions">
           <a class="primary" href="/sets/delta-reign">Explore Delta Reign</a>
           <a class="secondary" href="/selling-fees-comparison">Compare selling fees</a>
@@ -501,21 +501,21 @@
         <tbody>
           <tr>
             <td><strong>TCGplayer Marketplace Level 1–4</strong></td>
-            <td>10.75% subtotal commission</td>
+            <td>10.75% commission</td>
             <td>2.5% + $0.30</td>
-            <td>Capped at $75/product; processing on order total incl. shipping &amp; tax</td>
+            <td>Commission on item (capped at $75/product) and shipping; processing on order total incl. shipping &amp; tax</td>
           </tr>
           <tr>
             <td><strong>TCGplayer Pro</strong></td>
-            <td>9.25% commission</td>
+            <td>9.25% commission + 2.5% Pro Fee</td>
             <td>2.5% + $0.30</td>
-            <td>Pro commission rate plus processing on order total incl. shipping &amp; tax</td>
+            <td>Both on item (each capped at $75/product) and shipping; processing on order total incl. shipping &amp; tax</td>
           </tr>
           <tr>
             <td><strong>TCGplayer Direct</strong></td>
-            <td>&lt;= $2.49: 50%; &gt; $2.49: $1.12 + 8.95%</td>
+            <td>&lt;= $2.49: 50%; &gt; $2.49: $1.12 per card + 8.95%</td>
             <td>+ 2.5% (&gt; $2.49 tier)</td>
-            <td>Tiered at $2.49 item price</td>
+            <td>On the item price only; 8.95% capped at $75/item</td>
           </tr>
           <tr>
             <td><strong>eBay Trading Cards</strong></td>
