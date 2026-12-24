@@ -7,6 +7,26 @@
     return Math.round((Number(n) + Number.EPSILON) * 100) / 100;
   }
 
+  // TCGplayer rounds each fee line half to even ("Bankers Rounding"), so a
+  // fee that lands exactly on half a cent goes to the even cent.
+  function roundFee(n) {
+    var cents = Number((Number(n) * 100).toFixed(6));
+    var floor = Math.floor(cents);
+    if (cents - floor === 0.5) {
+      return (floor % 2 === 0 ? floor : floor + 1) / 100;
+    }
+    return Math.round(cents) / 100;
+  }
+
+  // A TCGplayer percentage fee: capped at $75 on the item, uncapped on the
+  // shipping the buyer pays. The two are separate lines on TCGplayer's own
+  // worked examples, so they are rounded separately here too.
+  function subtotalFee(rate, itemPrice, shipping) {
+    return round2(
+      roundFee(Math.min(itemPrice * rate, 75.0)) + roundFee(shipping * rate)
+    );
+  }
+
   function clampNum(value, min, max, fallback) {
     var parsed = Number(value);
     if (!Number.isFinite(parsed)) {
@@ -32,6 +52,8 @@
 
     var label = "";
     var commissionFee = 0;
+    var proFee = 0;
+    var directFee = 0;
     var transactionFee = 0;
     var totalPlatformFees = 0;
     var spreadCost = 0;
@@ -40,28 +62,34 @@
 
     if (venueId === "tcgplayer_marketplace") {
       label = "TCGplayer Marketplace Level 1-4";
-      commissionFee = round2(Math.min(salePrice * 0.1075, 75.0));
-      transactionFee = round2(orderTotal * 0.025 + 0.30);
+      commissionFee = subtotalFee(0.1075, salePrice, buyerShipping);
+      transactionFee = roundFee(orderTotal * 0.025 + 0.30);
       totalPlatformFees = round2(commissionFee + transactionFee);
-      feeRule = "10.75% subtotal commission (capped at $75/product) + 2.5% + $0.30 transaction fee on order total incl. shipping & tax";
+      feeRule = "10.75% commission on item (capped at $75/product) and buyer-paid shipping + 2.5% + $0.30 transaction fee on order total incl. shipping & tax";
     } else if (venueId === "tcgplayer_pro") {
       label = "TCGplayer Pro";
-      commissionFee = round2(Math.min(salePrice * 0.0925, 75.0));
-      transactionFee = round2(orderTotal * 0.025 + 0.30);
-      totalPlatformFees = round2(commissionFee + transactionFee);
-      feeRule = "9.25% commission + 2.5% + $0.30 transaction fee on order total incl. shipping & tax";
+      commissionFee = subtotalFee(0.0925, salePrice, buyerShipping);
+      proFee = subtotalFee(0.025, salePrice, buyerShipping);
+      transactionFee = roundFee(orderTotal * 0.025 + 0.30);
+      totalPlatformFees = round2(commissionFee + proFee + transactionFee);
+      feeRule = "9.25% commission + 2.5% Pro Fee on item (each capped at $75/product) and buyer-paid shipping + 2.5% + $0.30 transaction fee on order total incl. shipping & tax";
     } else if (venueId === "tcgplayer_direct") {
       label = "TCGplayer Direct";
+      // TCGplayer ships Direct orders to the buyer and its Direct Fee stands in
+      // for the seller's postage, so neither buyer-paid shipping nor per-order
+      // postage reaches the seller. Bulk shipping to TCGplayer is not modeled.
+      grossSellerReceipt = round2(salePrice);
+      shippingDeducted = 0;
       if (salePrice <= 2.49) {
-        commissionFee = round2(salePrice * 0.50);
-        transactionFee = 0;
-        totalPlatformFees = commissionFee;
-        feeRule = "<= $2.49 at 50% flat Direct fee";
+        directFee = roundFee(salePrice * 0.50);
+        totalPlatformFees = directFee;
+        feeRule = "<= $2.49 at 50% flat Direct Fee, no other fees";
       } else {
-        commissionFee = round2(1.12 + salePrice * 0.0895);
-        transactionFee = round2(orderTotal * 0.025);
-        totalPlatformFees = round2(commissionFee + transactionFee);
-        feeRule = "> $2.49 at $1.12 + 8.95% + 2.5% processing";
+        directFee = 1.12;
+        commissionFee = subtotalFee(0.0895, salePrice, 0);
+        transactionFee = roundFee(salePrice * 0.025);
+        totalPlatformFees = round2(directFee + commissionFee + transactionFee);
+        feeRule = "> $2.49 at $1.12 per card + 8.95% (capped at $75/item) + 2.5% of the item price, non-Pro account";
       }
     } else if (venueId === "ebay_trading_cards") {
       label = "eBay Trading Cards";
@@ -92,12 +120,14 @@
     return {
       venue: venueId,
       venue_label: label,
-      fee_schedule_as_of: "2026-12-14",
+      fee_schedule_as_of: "2026-12-24",
       sale_price_usd: round2(salePrice),
       buyer_shipping_usd: round2(buyerShipping),
       buyer_tax_usd: buyerTax,
       order_total_usd: orderTotal,
       commission_fee_usd: commissionFee,
+      pro_fee_usd: proFee,
+      direct_fee_usd: directFee,
       transaction_or_per_order_fee_usd: transactionFee,
       total_platform_fees_usd: totalPlatformFees,
       buylist_spread_usd: spreadCost,
@@ -126,7 +156,7 @@
     return {
       tool: "calculate_tcg_marketplace_net_proceeds",
       publisher: "BountyCharts (Oak and Main Developers LLC)",
-      schedule_verified_on: "2026-12-14",
+      schedule_verified_on: "2026-12-24",
       editorial_notice: "Neutral unit-economics calculation only; no buy signals or financial advice.",
       inputs: {
         venue: selectedVenue,
@@ -159,7 +189,21 @@
     }
     var sel = payload.selected_venue;
     var summary = container.querySelector("[data-calc-summary]");
+    var caption = container.querySelector("[data-calc-caption]");
     var tbody = container.querySelector("[data-calc-rows]");
+    if (caption) {
+      var used = payload.inputs;
+      caption.textContent =
+        "Estimated Net Proceeds Comparison (" +
+        formatUsd(used.sale_price_usd) +
+        " Item, " +
+        formatUsd(used.buyer_shipping_usd) +
+        " Buyer Shipping, " +
+        used.buyer_tax_rate_pct.toFixed(1) +
+        "% Tax, " +
+        formatUsd(used.seller_shipping_cost_usd) +
+        " Seller Postage)";
+    }
     if (summary) {
       summary.textContent =
         sel.venue_label +
@@ -215,6 +259,12 @@
         event.respondWith(Promise.resolve(payload));
       }
     });
+  }
+
+  // Lets the test suite run the same code the page serves, without a browser.
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { computeAll: computeAll };
+    return;
   }
 
   if (document.readyState === "loading") {

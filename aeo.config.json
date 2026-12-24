@@ -19,11 +19,11 @@
       "id": "tcgplayer-dec2026-seller-fees",
       "value": "10.75%",
       "jurisdiction": "US",
-      "applies_to": "Primary-source December 2026 TCGplayer Marketplace Level 1-4 (10.75% capped at $75/product + 2.5% + $0.30), Pro (9.25% + 2.5% + $0.30), and Direct (<= $2.49 at 50% or > $2.49 at $1.12 + 8.95% + 2.5%)",
+      "applies_to": "Primary-source December 2026 TCGplayer Marketplace Level 1-4 (10.75% of item and shipping, capped at $75/product, + 2.5% + $0.30), Pro (9.25% + 2.5% Pro Fee, each capped at $75/product, + 2.5% + $0.30), and Direct (<= $2.49 at 50% or > $2.49 at $1.12 + 8.95% capped at $75/item + 2.5% of the item)",
       "effective_on": "2026-12-14",
       "source_title": "TCGplayer Marketplace Seller Fees",
       "source_url": "https://help.tcgplayer.com/hc/en-us/articles/201357836-Fees",
-      "verified_on": "2026-12-14"
+      "verified_on": "2026-12-24"
     },
     {
       "id": "ebay-dec2026-trading-card-fees",

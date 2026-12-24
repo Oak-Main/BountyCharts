@@ -65,6 +65,15 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      # A blocked action once kept this workflow from starting at all, and
+      # the set pages quietly went on printing their last snapshot. Reading
+      # the data files BEFORE this run refreshes them makes that silence
+      # visible: a warning in the run summary, never a failure, because the
+      # step that reports staleness must not stop the refresh that would
+      # fix what it is warning about.
+      - name: Warn when the committed snapshot is stale
+        run: python3 scripts/check_price_freshness.py
+
       - name: Find the reserved draft
         id: review
         env:
@@ -92,6 +101,14 @@ jobs:
 
       - name: Render the set pages
         run: python3 scripts/build_sets.py
+
+      # The Markdown copy of a set page quotes the same prices. Without this it
+      # kept November prices beside December pages. Only site/sets is staged
+      # below, so the other mirrors are not touched by a price refresh.
+      - name: Rebuild the Markdown copies
+        run: |
+          python3 -m pip install --no-cache-dir --quiet beautifulsoup4
+          python3 scripts/compile_md_mirrors.py --config aeo.config.json --dist-dir site
 
       - name: Validate site
         run: python3 scripts/validate_site.py
@@ -149,7 +166,7 @@ jobs:
           test "$(git rev-parse FETCH_HEAD)" = "$PREVIOUS_HEAD"
           test "$(git show --no-patch --format=%ce FETCH_HEAD)" = '41898282+github-actions[bot]@users.noreply.github.com'
           paths=$(gh pr diff "$PR_NUMBER" --name-only)
-          if grep -Ev '^(data/sets/[^/]+\.json|site/sets/[^/]+\.html|site/sitemap\.xml)$' <<< "$paths" | grep -q .; then
+          if grep -Ev '^(data/sets/[^/]+\.json|site/sets/[^/]+\.(html|md)|site/sitemap\.xml)$' <<< "$paths" | grep -q .; then
             echo "::error::Reserved draft contains changes outside the price snapshot."
             exit 1
           fi

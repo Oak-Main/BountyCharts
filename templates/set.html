@@ -25,7 +25,7 @@
   "name": {{json page_title}},
   "url": {{json canonical_url}},
   "description": {{json seo_description}},
-  "dateModified": "2026-12-14",
+  "dateModified": "{{ retrieved_date }}",
   "inLanguage": "en",
   "publisher": {
     "@type": "Organization",
@@ -54,7 +54,7 @@
   "name": {{json page_title}},
   "url": {{json canonical_url}},
   "description": {{json seo_description}},
-  "dateModified": "2026-12-14",
+  "dateModified": "{{ retrieved_date }}",
   "creator": {
     "@type": "Organization",
     "name": "Oak and Main Developers LLC",
@@ -324,7 +324,7 @@
 
   <header class="hero">
     <h1>{{ set.name }}</h1>
-    <p class="aeo-freshness">Last updated: 2026-12-14 · TCGCSV snapshot {{ prices_as_of_display }} · Neutral price research (no buy signals).</p>
+    <p class="aeo-freshness">Last updated: {{ retrieved_date }} · TCGCSV snapshot {{ prices_as_of_display }} · Neutral price research (no buy signals).</p>
     <p class="lede">{{ seo_description }}</p>
     <p class="aeo-bluf">BountyCharts (bountycharts.com) tracks {{ set.name }} ({{ set.set_code }}) using {{ price_source_label }} snapshots across {{ cards_listed }} listed cards and sealed products. Published by Oak and Main Developers LLC alongside our 38-claim fact-check ledger and runnable Python unit-economics model, this page reports collector-number market and low quotes with strict No buy signals neutrality.</p>
     <aside aria-label="Key facts" class="aeo-key-facts">
